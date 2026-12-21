@@ -8,10 +8,10 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Classy Indian Heritage Typography -->
+  <!-- Google Fonts: Exact Original English Heritage Typography + Hindi Devanagari Support -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Gotu&family=Montserrat:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Gotu&family=Montserrat:wght@400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -89,6 +89,130 @@
       overflow-x: hidden;
     }
 
+    /* Strictly Scope Hindi Devanagari Fonts & Prevent Disjointed Letters (Zero Letter-Spacing) */
+    html[lang="hi"] body,
+    html[lang="hi"] .font-editorial,
+    html[lang="hi"] .font-sans,
+    html[lang="hi"] .font-indic,
+    html[lang="hi"] .font-engraved,
+    html[lang="hi"] .font-display,
+    html[lang="hi"] [class*="tracking-"] {
+      letter-spacing: 0 !important;
+      text-transform: none !important;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+    html[lang="hi"] body {
+      word-spacing: 0.08em;
+      line-height: 1.72;
+    }
+    html[lang="hi"] .font-editorial,
+    html[lang="hi"] .font-sans {
+      font-family: "Tiro Devanagari Hindi", "Gotu", Georgia, serif;
+      line-height: 1.75;
+    }
+    html[lang="hi"] .font-engraved,
+    html[lang="hi"] .font-indic {
+      font-family: "Gotu", "Tiro Devanagari Hindi", Georgia, serif;
+      line-height: 1.62;
+    }
+    html[lang="hi"] .font-display {
+      line-height: 1.38 !important;
+      padding-top: 0.14em;
+      padding-bottom: 0.08em;
+    }
+    /* Gentle size boost & extra breathing room for small labels, pills, and buttons in Hindi */
+    html[lang="hi"] .text-\[9px\],
+    html[lang="hi"] .text-\[10px\] {
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+    html[lang="hi"] .text-\[11px\] {
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    html[lang="hi"] p {
+      padding-top: 0.12rem;
+      padding-bottom: 0.12rem;
+    }
+    html[lang="hi"] article.jharokha-card > div.jharokha-card {
+      padding-left: 1.75rem;
+      padding-right: 1.75rem;
+      padding-top: 2.75rem;
+      padding-bottom: 2rem;
+      row-gap: 0.25rem;
+    }
+    html[lang="hi"] article.jharokha-card .w-16.h-16,
+    html[lang="hi"] article.jharokha-card .w-16.h-16 svg,
+    html[lang="hi"] article.jharokha-card .w-3\.5.h-3\.5 {
+      flex-shrink: 0;
+    }
+    html[lang="hi"] button:not(.lang-btn):not(#mobileMenuBtn),
+    html[lang="hi"] a.rounded-full,
+    html[lang="hi"] span.rounded-full:not(.w-3\.5):not(.w-5):not(.w-10):not(.w-\[2\.5px\]):not(.side-check) {
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
+      line-height: 1.5;
+    }
+    html[lang="hi"] nav a {
+      padding-left: 0.25rem;
+      padding-right: 0.25rem;
+    }
+    html[lang="hi"] #mobileMenu a,
+    html[lang="hi"] #mobileMenu button {
+      padding-left: 0;
+    }
+    html[lang="hi"] #rsvpForm label,
+    html[lang="hi"] #rsvpForm input,
+    html[lang="hi"] #rsvpForm textarea {
+      line-height: 1.65;
+    }
+    html[lang="hi"] #rsvpForm .rounded-xl {
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
+    html[lang="hi"] #invitation .cream-card > div {
+      margin-top: 1.75rem;
+    }
+
+    /* Always-Hindi Typography Helpers */
+    .hindi-display-fixed {
+      font-family: "Rozha One", "Gotu", Georgia, serif !important;
+      letter-spacing: 0 !important;
+      word-spacing: 0.06em;
+      line-height: 1.35 !important;
+      padding-top: 0.12em;
+      padding-bottom: 0.06em;
+    }
+    .hindi-fixed-font {
+      font-family: "Gotu", "Tiro Devanagari Hindi", Georgia, serif !important;
+      letter-spacing: 0 !important;
+      word-spacing: 0.05em;
+      line-height: 1.55;
+    }
+    html[lang="hi"] .font-engraved {
+      font-family: "Gotu", "Tiro Devanagari Hindi", Georgia, serif;
+    }
+    /* Gentle size boost for very small labels in Hindi so Devanagari matras render crisply */
+    html[lang="hi"] .text-\[9px\],
+    html[lang="hi"] .text-\[10px\] {
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    html[lang="hi"] .text-\[11px\] {
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    /* Always-Hindi Typography Helpers */
+    .hindi-display-fixed {
+      font-family: "Rozha One", "Gotu", Georgia, serif !important;
+      letter-spacing: 0 !important;
+    }
+    .hindi-fixed-font {
+      font-family: "Gotu", "Tiro Devanagari Hindi", Georgia, serif !important;
+      letter-spacing: 0 !important;
+    }
+
     /* Seamless Multiply Blend for the Custom #KaShi Logo on Creamish-Beige Parchment */
     .logo-blend {
       mix-blend-mode: multiply;
@@ -155,6 +279,27 @@
         inset 0 0 0 1px rgba(246, 226, 166, 0.45),
         inset 0 6px 14px rgba(20, 9, 4, 0.48),
         0 10px 22px rgba(59, 33, 18, 0.2);
+    }
+
+    /* Tactile Side Selector Active State */
+    .side-card {
+      transition: all 0.22s ease;
+    }
+    .side-card.is-selected {
+      background: linear-gradient(180deg, #522E1A 0%, #3B2112 100%);
+      border-color: #D9AE4E;
+      color: #F6E2A6;
+      box-shadow: 0 10px 24px rgba(59, 33, 18, 0.24), inset 0 0 0 1px rgba(246, 226, 166, 0.45);
+    }
+    .side-card.is-selected .side-title {
+      color: #F6E2A6;
+    }
+    .side-card.is-selected .side-sub {
+      color: #CBE0C1;
+    }
+    .side-card.is-selected .side-check {
+      opacity: 1;
+      transform: scale(1);
     }
 
     /* Rotating Filigree Mandala */
@@ -254,7 +399,7 @@
   <!-- =========================================================
        1. INTERACTIVE 3D JAIPUR PALACE ENTRANCE DOORS
   ========================================================= -->
-  <div id="doorOverlay" class="door-overlay" role="dialog" aria-modal="true" aria-label="Open Jaipur Palace Doors">
+  <div id="doorOverlay" class="door-overlay" role="dialog" aria-modal="true" aria-label="Open Wedding Invitation Doors">
     <!-- Rotating Filigree Gold Mandala Behind Portal -->
     <svg class="mandala-spin absolute w-[560px] h-[560px] opacity-[0.22] pointer-events-none" viewBox="0 0 200 200" fill="none">
       <circle cx="100" cy="100" r="95" stroke="#9E7422" stroke-width="0.9" stroke-dasharray="3 3"/>
@@ -268,13 +413,13 @@
     </svg>
 
     <!-- Outer Carved Walnut Wood & Brass Frame -->
-    <div id="doorStage" class="relative z-10 w-full max-w-[454px] walnut-frame rounded-2xl p-2.5 sm:p-3.5 cursor-pointer select-none" title="Tap to open the Palace Doors">
+    <div id="doorStage" class="relative z-10 w-full max-w-[454px] walnut-frame rounded-2xl p-2.5 sm:p-3.5 cursor-pointer select-none" title="Tap to open the Wedding Invitation">
       <!-- Pichwai Botanical Mosaic Border -->
       <div class="pichwai-mosaic-border rounded-xl p-1.5 sm:p-2 border border-goldBright/90">
         <!-- Main Jaipur Gate Architecture -->
         <div class="relative rounded-lg overflow-hidden border border-goldSoft/90 leheriya-pista-light flex flex-col">
 
-          <!-- Top Marigold Garland & Swaying Brass Temple Bells -->
+          <!-- Top Marigold Garland -->
           <div class="relative w-full h-9 overflow-hidden pointer-events-none">
             <svg class="w-full h-full" viewBox="0 0 420 40" preserveAspectRatio="none" fill="none">
               <path d="M0 4 Q70 28 140 6 Q210 28 280 6 Q350 28 420 4" stroke="#5A7F52" stroke-width="3" fill="none"/>
@@ -311,7 +456,7 @@
               </svg>
 
               <!-- Top Sacred Invocation -->
-              <p class="relative z-10 text-center font-display text-walnutDeep text-sm sm:text-base tracking-wide drop-shadow-[0_1px_0_rgba(250,245,232,0.75)]">
+              <p class="relative z-10 text-center hindi-display-fixed text-walnutDeep text-sm sm:text-base drop-shadow-[0_1px_0_rgba(250,245,232,0.75)]">
                 ॥ श्री गणेशाय नमः ॥
               </p>
 
@@ -333,12 +478,12 @@
                   </div>
 
                   <!-- 3D-Hinged Double Carved Walnut & Embossed Gold-Lotus Palace Doors -->
-                  <div class="door-perspective relative w-full h-[256px] sm:h-[286px] flex rounded-t-[95px] rounded-b-md overflow-hidden border-2 border-goldBright bg-creamSilk shadow-inner">
+                  <div class="door-perspective relative w-full h-[242px] sm:h-[270px] flex rounded-t-[95px] rounded-b-md overflow-hidden border-2 border-goldBright bg-creamSilk shadow-inner">
                     <!-- Peek Inside Creamish Beige Silk -->
                     <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 cream-card">
-                      <span class="font-display text-walnutWarm text-xl">॥ शुभ विवाह ॥</span>
-                      <span class="font-display text-2xl sm:text-3xl text-walnutDeep mt-1">Shipra &amp; Karan</span>
-                      <span class="font-sans text-[10px] tracking-[0.26em] uppercase text-pistaDeep font-semibold mt-1">Welcome</span>
+                      <span class="hindi-display-fixed text-walnutWarm text-xl">॥ शुभ विवाह ॥</span>
+                      <span data-i18n="doorPeekNames" class="font-display text-2xl sm:text-3xl text-walnutDeep mt-1">Shipra &amp; Karan</span>
+                      <span data-i18n="doorPeekWelcome" class="font-sans text-[10px] tracking-[0.26em] uppercase text-pistaDeep font-semibold mt-1">Welcome</span>
                     </div>
 
                     <!-- Left Carved Walnut & Gold Door Leaf -->
@@ -387,12 +532,12 @@
                       </div>
                     </div>
 
-                    <!-- CENTERED CIRCULAR GOLD-RIMMED CUSTOM #KaShi LOGO MEDALLION (ZERO OVERFLOW) -->
+                    <!-- CENTERED CIRCULAR GOLD-RIMMED CUSTOM #KaShi LOGO MEDALLION -->
                     <div class="door-medallion-wrap absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
                       <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full box-border p-3 bg-[#FAF5E8] border-2 border-goldRoyal shadow-[0_0_30px_rgba(59,33,18,0.8),inset_0_0_0_2px_rgba(200,155,60,0.55)] flex flex-col items-center justify-center text-center overflow-hidden">
                         <img
                           src="GEM_PHOTO_F0260398-B263-49AE-A01B-9EA5C8502EEC_L0_001_E4E691A6-ECA9-4DAC-9446-5F0A1CFF5EE6_IMG_1211.png"
-                          alt="#KaShi Royal Wedding Logo"
+                          alt="#KaShi Wedding Logo"
                           class="w-[74px] h-[74px] sm:w-[84px] sm:h-[84px] object-contain logo-blend shrink-0"
                           onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                         />
@@ -412,14 +557,27 @@
             <div class="hidden sm:block w-7 shrink-0 pilaster-beige-pista border-l border-goldBurnished/75"></div>
           </div>
 
-          <!-- Warm Creamish Beige Carved Marble Chabutra Plinth + Open Button -->
+          <!-- Warm Creamish Beige Carved Marble Chabutra Plinth + Open Button + Bilingual Toggle -->
           <div class="grid grid-cols-12 items-center border-t border-goldBurnished/80 bg-gradient-to-r from-sandstoneWarm via-creamSilk to-sandstoneWarm px-3 py-3 gap-2">
             <div class="col-span-2 hidden sm:block h-9 rounded border border-beigeBorder bg-sandstoneLight shadow-inner"></div>
             <div class="col-span-12 sm:col-span-8 text-center">
-              <button id="openDoorsBtn" type="button" class="btn-gold-foil inline-flex items-center gap-2 px-5 py-2 rounded-full font-sans text-[11px] font-bold tracking-[0.18em] uppercase hover:scale-[1.03] active:scale-[0.98] transition">
-                <span>Open Wedding Invitation</span>
+              <button id="openDoorsBtn" type="button" class="btn-gold-foil inline-flex items-center gap-2 px-5 py-2 rounded-full font-sans text-[11px] font-bold tracking-[0.16em] uppercase hover:scale-[1.03] active:scale-[0.98] transition">
+                <span data-i18n="openDoorBtn">Open Wedding Invitation</span>
               </button>
-              <p class="mt-1 font-editorial italic font-semibold text-walnutDeep text-sm">
+
+              <!-- Bilingual Switcher Pill Directly Below Open Button -->
+              <div class="mt-2 flex items-center justify-center" onclick="event.stopPropagation();">
+                <div class="inline-flex items-center rounded-full bg-creamBeige border border-goldBurnished/80 p-0.5 shadow-inner">
+                  <button type="button" data-lang-btn="en" class="lang-btn px-3 py-1 rounded-full text-[11px] font-semibold font-sans transition bg-walnutDeep text-goldBright">
+                    English
+                  </button>
+                  <button type="button" data-lang-btn="hi" class="lang-btn hindi-fixed-font px-3 py-1 rounded-full text-xs font-semibold transition text-walnutWarm hover:text-walnutDeep">
+                    हिन्दी
+                  </button>
+                </div>
+              </div>
+
+              <p data-i18n="doorSubtitle" class="mt-1 font-editorial italic font-semibold text-walnutDeep text-sm">
                 Shipra &amp; Karan Kumar • Shubh Vivah
               </p>
             </div>
@@ -435,9 +593,9 @@
        2. STICKY CREAMISH BEIGE & BURNISHED GOLD NAVBAR
   ========================================================= -->
   <header class="sticky top-0 z-50 border-b border-goldBurnished/50 shadow-sm" style="background: rgba(250, 245, 232, 0.96); backdrop-filter: blur(12px);">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <!-- Compact Custom #KaShi Logo Emblem -->
-      <a href="#invitation" class="flex items-center gap-2.5">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
+      <!-- Compact Custom #KaShi Logo Emblem (Left) -->
+      <a href="#invitation" class="flex items-center gap-2.5 shrink-0 lg:justify-self-start">
         <span class="w-10 h-10 rounded-full border border-goldRoyal bg-creamSilk flex items-center justify-center overflow-hidden shadow-sm p-0.5">
           <img
             src="GEM_PHOTO_F0260398-B263-49AE-A01B-9EA5C8502EEC_L0_001_E4E691A6-ECA9-4DAC-9446-5F0A1CFF5EE6_IMG_1211.png"
@@ -447,47 +605,57 @@
           />
           <span style="display:none;" class="font-engraved text-[10px] font-bold text-walnutDeep">K·S</span>
         </span>
-        <span class="font-display text-xl tracking-wide text-walnutDeep">#KaShi</span>
+        <span class="font-display text-xl tracking-wide text-walnutDeep leading-none">#KaShi</span>
       </a>
 
-      <!-- Desktop Navigation Links (No Photo Gallery / Memories) -->
-      <nav class="hidden md:flex items-center gap-6 font-sans text-[11px] font-semibold tracking-[0.18em] uppercase text-walnutWarm">
-        <a href="#invitation" class="hover:text-goldDeep transition">Invitation</a>
-        <a href="#countdown" class="hover:text-goldDeep transition">Countdown</a>
-        <a href="#festivities" class="hover:text-goldDeep transition">Festivities</a>
-        <a href="#venue" class="hover:text-goldDeep transition">Venue</a>
-        <a href="#rsvp" class="hover:text-goldDeep transition">RSVP</a>
-        <button id="replayDoorsNavBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-goldBurnished bg-pistaWash text-walnutDeep hover:bg-pistaSoft transition">
-          <svg class="w-3.5 h-3.5 text-goldDeep" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-          </svg>
-          <span>Replay Doors</span>
-        </button>
+      <!-- Desktop Navigation Links (Centrally Aligned) -->
+      <nav class="hidden md:flex md:flex-1 lg:flex-none items-center justify-center md:gap-3 lg:gap-5 font-sans md:text-[10px] lg:text-[11px] font-semibold md:tracking-[0.1em] lg:tracking-[0.16em] uppercase text-walnutWarm whitespace-nowrap">
+        <a href="#invitation" data-i18n="navInvitation" class="leading-none hover:text-goldDeep transition">Invitation</a>
+        <a href="#countdown" data-i18n="navCountdown" class="leading-none hover:text-goldDeep transition">Countdown</a>
+        <a href="#festivities" data-i18n="navFestivities" class="leading-none hover:text-goldDeep transition">Festivities</a>
+        <a href="#venue" data-i18n="navVenue" class="leading-none hover:text-goldDeep transition">Venue</a>
+        <a href="#rsvp" data-i18n="navRsvp" class="leading-none hover:text-goldDeep transition">RSVP</a>
       </nav>
 
-      <!-- Mobile Menu Toggle -->
-      <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border border-goldBurnished/70 text-walnutDeep bg-creamBeige" aria-label="Toggle navigation menu">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
+      <!-- Right Controls: Single Lang Switcher, Replay Doors (Desktop) & Menu Toggle (Mobile) -->
+      <div class="flex items-center justify-end gap-2 sm:gap-2.5 shrink-0 lg:justify-self-end">
+        <!-- Compact EN | हिं Switcher -->
+        <div class="inline-flex items-center rounded-full bg-creamBeige border border-goldBurnished/80 p-0.5 shrink-0">
+          <button type="button" data-lang-btn="en" class="lang-btn px-2.5 py-1 rounded-full text-[10px] font-bold font-sans transition bg-walnutDeep text-goldBright">EN</button>
+          <button type="button" data-lang-btn="hi" class="lang-btn hindi-fixed-font px-2.5 py-1 rounded-full text-[11px] font-bold transition text-walnutWarm">हिं</button>
+        </div>
+
+        <button id="replayDoorsNavBtn" type="button" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-goldBurnished bg-pistaWash text-walnutDeep hover:bg-pistaSoft transition font-sans text-[10px] lg:text-[11px] font-semibold tracking-[0.12em] uppercase whitespace-nowrap shrink-0">
+          <svg class="w-3.5 h-3.5 text-goldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span data-i18n="replayDoors">Replay Doors</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border border-goldBurnished/70 text-walnutDeep bg-creamBeige" aria-label="Toggle navigation menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden bg-creamSilk border-t border-beigeBorder px-6 py-4 space-y-3 font-sans text-xs font-semibold tracking-[0.18em] uppercase text-walnutWarm">
-      <a href="#invitation" class="block py-1 hover:text-goldDeep">Invitation</a>
-      <a href="#countdown" class="block py-1 hover:text-goldDeep">Countdown</a>
-      <a href="#festivities" class="block py-1 hover:text-goldDeep">Festivities</a>
-      <a href="#venue" class="block py-1 hover:text-goldDeep">Venue</a>
-      <a href="#rsvp" class="block py-1 hover:text-goldDeep">RSVP</a>
-      <button id="replayDoorsMobileBtn" type="button" class="w-full text-left py-1.5 text-pistaDeep font-bold">
-        ✦ Replay Palace Doors
+    <!-- Mobile Navigation Drawer (Centered) -->
+    <div id="mobileMenu" class="hidden md:hidden bg-creamSilk border-t border-beigeBorder px-6 py-4 space-y-3 text-center font-sans text-xs font-semibold tracking-[0.16em] uppercase text-walnutWarm">
+      <a href="#invitation" data-i18n="navInvitation" class="block py-1.5 pl-[0.16em] hover:text-goldDeep transition">Invitation</a>
+      <a href="#countdown" data-i18n="navCountdown" class="block py-1.5 pl-[0.16em] hover:text-goldDeep transition">Countdown</a>
+      <a href="#festivities" data-i18n="navFestivities" class="block py-1.5 pl-[0.16em] hover:text-goldDeep transition">Festivities</a>
+      <a href="#venue" data-i18n="navVenue" class="block py-1.5 pl-[0.16em] hover:text-goldDeep transition">Venue</a>
+      <a href="#rsvp" data-i18n="navRsvp" class="block py-1.5 pl-[0.16em] hover:text-goldDeep transition">RSVP</a>
+      <button id="replayDoorsMobileBtn" type="button" class="inline-flex items-center justify-center gap-1.5 w-full text-center py-1.5 pl-[0.16em] text-pistaDeep font-bold hover:text-goldDeep transition">
+        <span>✦</span>
+        <span data-i18n="replayDoors">Replay Doors</span>
       </button>
     </div>
   </header>
 
   <!-- =========================================================
-       MAIN HEIRLOOM-LUXURY ROYAL INVITATION SHELL
+       MAIN HEIRLOOM-LUXURY INVITATION SHELL
   ========================================================= -->
   <main class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-10 space-y-10 sm:space-y-14">
 
@@ -507,7 +675,6 @@
               <circle cx="24" cy="21" r="5" fill="#F6E2A6" stroke="#C89B3C" stroke-width="0.8"/>
               <circle cx="24" cy="32" r="5" fill="#E89B2D" stroke="#9E7422" stroke-width="0.8"/>
               <circle cx="24" cy="43" r="4.5" fill="#7EA673" stroke="#3B2112" stroke-width="0.6"/>
-              <!-- Brass Temple Bell -->
               <path d="M24 48 C17 48 14 56 12 66 H36 C34 56 31 48 24 48Z" fill="url(#bellGold1)" stroke="#522E1A" stroke-width="1.2"/>
               <rect x="10" y="65" width="28" height="4" rx="2" fill="#E6C068" stroke="#522E1A" stroke-width="1"/>
               <circle cx="24" cy="72" r="3" fill="#9E7422"/>
@@ -561,7 +728,7 @@
             <!-- Creamish Beige Parchment Inner Invitation Panel -->
             <div class="relative rounded-t-[194px] sm:rounded-t-[244px] rounded-b-lg px-5 sm:px-12 pt-9 sm:pt-12 pb-9 sm:pb-11 text-center cream-card overflow-hidden">
 
-              <!-- Delicate Gold Filigree Corner Ornaments (Bottom Left & Bottom Right) -->
+              <!-- Delicate Gold Filigree Corner Ornaments -->
               <svg class="absolute bottom-2.5 left-2.5 w-12 h-12 opacity-65 pointer-events-none" viewBox="0 0 48 48" fill="none">
                 <path d="M4 44 V14 C4 26 22 44 34 44 H4Z" stroke="#C89B3C" stroke-width="1.2" fill="rgba(230,192,104,0.12)"/>
                 <circle cx="12" cy="36" r="2.5" fill="#7EA673"/>
@@ -572,16 +739,15 @@
               </svg>
 
               <!-- Sacred Devanagari Invocations -->
-              <p class="font-display text-goldDeep text-base sm:text-lg tracking-wide">
+              <p class="hindi-display-fixed text-goldDeep text-base sm:text-lg">
                 ॥ श्री गणेशाय नमः ॥
               </p>
-              <p class="font-display text-walnutDeep text-2xl sm:text-4xl mt-1 tracking-wide">
+              <p class="hindi-display-fixed text-walnutDeep text-2xl sm:text-4xl mt-1">
                 ॥ शुभ विवाह ॥
               </p>
 
               <!-- PROMINENT CUSTOM #KaShi LOGO CENTERPIECE WITH ROTATING GOLDEN MANDALA AURA -->
               <div class="relative my-4 sm:my-5 flex items-center justify-center">
-                <!-- Subtle Rotating Gold Mandala Halo Behind Logo -->
                 <svg class="mandala-spin absolute w-60 h-60 sm:w-72 sm:h-72 opacity-30 pointer-events-none" viewBox="0 0 200 200" fill="none">
                   <circle cx="100" cy="100" r="92" stroke="#C89B3C" stroke-width="0.9" stroke-dasharray="3 4"/>
                   <circle cx="100" cy="100" r="78" stroke="#E89B2D" stroke-width="0.7"/>
@@ -593,19 +759,18 @@
                   </g>
                 </svg>
 
-                <!-- Uploaded Custom #KaShi Logo (Seamless Multiply Blend onto Parchment) -->
                 <img
                   src="GEM_PHOTO_F0260398-B263-49AE-A01B-9EA5C8502EEC_L0_001_E4E691A6-ECA9-4DAC-9446-5F0A1CFF5EE6_IMG_1211.png"
-                  alt="#KaShi Royal Wedding Emblem"
+                  alt="#KaShi Wedding Emblem"
                   class="relative z-10 w-52 h-52 sm:w-64 sm:h-64 object-contain logo-blend"
                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
                 />
                 <span style="display:none;" class="relative z-10 font-display text-5xl text-walnutDeep">#KaShi</span>
               </div>
 
-              <!-- Pichwai-Style Twin Royal Peacocks & Blooming Lotus Band -->
+              <!-- Pichwai-Style Twin Peacocks & Blooming Lotus Band -->
               <div class="mx-auto mb-5 max-w-sm rounded-full bg-gradient-to-r from-pistaWash/80 via-creamSilk to-pistaWash/80 border border-goldBurnished/65 px-4 py-1.5 shadow-sm">
-                <svg class="w-full h-14 sm:h-16" viewBox="0 0 360 88" fill="none" aria-label="Twin Royal Peacocks and Blooming Lotus">
+                <svg class="w-full h-14 sm:h-16" viewBox="0 0 360 88" fill="none" aria-label="Twin Peacocks and Blooming Lotus">
                   <path d="M180 78 V34" stroke="#9E7422" stroke-width="1.8" stroke-linecap="round"/>
                   <path d="M180 12 C187 22 187 32 180 39 C173 32 173 22 180 12Z" fill="#FAF5E8" stroke="#C89B3C" stroke-width="1.2"/>
                   <path d="M180 39 C168 35 162 27 165 19 C172 22 176 30 180 39Z" fill="#F6E2A6" stroke="#9E7422" stroke-width="0.9"/>
@@ -636,7 +801,7 @@
               </div>
 
               <!-- Introductory Invitation Prose -->
-              <p class="font-editorial italic text-base sm:text-lg text-walnutBody max-w-md mx-auto leading-relaxed">
+              <p data-i18n="heroBlessing" class="font-editorial italic text-base sm:text-lg text-walnutBody max-w-md mx-auto leading-relaxed">
                 With the heavenly blessings of Baba Baidyanath, Lord Ganesha, and our elders, our families joyfully request the honour of your presence at the wedding celebrations of
               </p>
 
@@ -647,21 +812,21 @@
                   <path d="M52 14 Q80 2 108 14" stroke="#E89B2D" stroke-width="1.4" fill="none"/>
                   <circle cx="80" cy="4" r="2" fill="#5A7F52"/>
                 </svg>
-                <h1 class="font-display text-5xl sm:text-6xl text-walnutDeep leading-none">
+                <h1 data-i18n="brideName" class="font-display text-5xl sm:text-6xl text-walnutDeep leading-none">
                   Shipra
                 </h1>
-                <p class="mt-2.5 font-editorial italic text-base sm:text-lg text-pistaDeep font-semibold">
+                <p data-i18n="brideRole" class="mt-2.5 font-editorial italic text-base sm:text-lg text-pistaDeep font-semibold">
                   Beloved Daughter of
                 </p>
-                <p class="font-editorial text-lg sm:text-xl font-bold text-walnutWarm">
+                <p data-i18n="brideParents" class="font-editorial text-lg sm:text-xl font-bold text-walnutWarm">
                   Shrimati Seema Malviya &amp; Shri Rabindra Kumar Malviya
                 </p>
               </div>
 
-              <!-- Ornamental Gold & Marigold "&" Divider -->
+              <!-- Ornamental Gold & Marigold "&" / "संग" Divider -->
               <div class="my-5 flex items-center justify-center gap-4">
                 <span class="w-16 h-[1px] bg-gradient-to-r from-transparent to-goldBurnished"></span>
-                <span class="font-display text-3xl text-goldDeep">&amp;</span>
+                <span data-i18n="coupleJoiner" class="font-display text-3xl text-goldDeep">&amp;</span>
                 <span class="w-16 h-[1px] bg-gradient-to-l from-transparent to-goldBurnished"></span>
               </div>
 
@@ -672,30 +837,40 @@
                   <path d="M62 14 Q90 2 118 14" stroke="#E89B2D" stroke-width="1.4" fill="none"/>
                   <circle cx="90" cy="4" r="2" fill="#5A7F52"/>
                 </svg>
-                <h1 class="font-display text-5xl sm:text-6xl text-walnutDeep leading-none">
+                <h1 data-i18n="groomName" class="font-display text-5xl sm:text-6xl text-walnutDeep leading-none">
                   Karan Kumar
                 </h1>
-                <p class="mt-2.5 font-editorial italic text-base sm:text-lg text-pistaDeep font-semibold">
+                <p data-i18n="groomRole" class="mt-2.5 font-editorial italic text-base sm:text-lg text-pistaDeep font-semibold">
                   Beloved Son of
                 </p>
-                <p class="font-editorial text-lg sm:text-xl font-bold text-walnutWarm">
+                <p data-i18n="groomParents" class="font-editorial text-lg sm:text-xl font-bold text-walnutWarm">
                   Shrimati Pinky Singh &amp; Shri Shambhu Singh
+                </p>
+              </div>
+
+              <!-- Formal Hindi Invitation Block (Visible in Hindi Mode Only) -->
+              <div id="hindiInviteLine" class="hidden mt-6 max-w-md mx-auto">
+                <p class="font-editorial italic text-base sm:text-lg text-walnutBody leading-relaxed">
+                  के पावन परिणयोत्सव में
+                </p>
+                <p class="mt-1 font-display text-xl sm:text-2xl text-walnutDeep">
+                  आप सपरिवार सादर आमंत्रित हैं।
                 </p>
               </div>
 
               <!-- Highlighted Royal Date & Venue Banner -->
               <div class="mt-8 rounded-2xl bg-pistaWash/90 border-2 border-goldRoyal p-1.5 shadow-md">
                 <div class="rounded-xl bg-creamSilk border border-pistaLight px-5 py-4">
-                  <p class="font-engraved text-sm sm:text-base font-bold tracking-[0.16em] uppercase text-walnutDeep">
+                  <p data-i18n="heroBannerDate" class="font-engraved text-sm sm:text-base font-bold tracking-[0.16em] uppercase text-walnutDeep">
                     Monday, 19 April 2027
                   </p>
-                  <p class="mt-1.5 font-editorial text-lg sm:text-xl font-bold text-walnutWarm">
+                  <p data-i18n-html="heroBannerJaimala" class="mt-1.5 font-editorial text-lg sm:text-xl font-bold text-walnutWarm">
                     Jaimala at <span class="text-goldDeep">8:30 PM</span> • JAP-1 Ground
                   </p>
-                  <p class="mt-0.5 font-editorial text-xl sm:text-2xl font-bold text-walnutWarm">
+                  <p data-i18n-html="heroBannerVivah" class="mt-0.5 font-editorial text-xl sm:text-2xl font-bold text-walnutWarm">
                     Shubh Vivah starts from <span class="text-goldDeep">9:00 PM</span>
                   </p>
-                  <p class="mt-1 font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-pistaDeep">
+                  <p data-i18n="heroBannerVenue" class="mt-1 font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-pistaDeep">
                     Wedding Ceremonies at the Mandap in Garden Lawns, Khukuri Niwas, JAP-1
                   </p>
                 </div>
@@ -708,7 +883,7 @@
     </section>
 
     <!-- =======================================================
-         SYMMETRICAL CEREMONIAL ROYAL ELEPHANT SVG DIVIDER
+         SYMMETRICAL CEREMONIAL ELEPHANT SVG DIVIDER
     ======================================================= -->
     <div class="flex items-center justify-center py-1" aria-hidden="true">
       <svg class="w-full max-w-md h-12" viewBox="0 0 420 54" fill="none">
@@ -735,7 +910,7 @@
     ======================================================= -->
     <section id="countdown" class="reveal rounded-3xl p-2.5 sm:p-4 bg-gradient-to-b from-pistaSoft via-pistaLight to-pistaFresh border-2 border-goldRoyal shadow-xl text-center">
       <div class="rounded-2xl border border-goldBurnished/75 cream-card p-6 sm:p-10">
-        <p class="font-sans text-[11px] font-semibold tracking-[0.26em] uppercase text-pistaDeep">
+        <p data-i18n="cdEyebrow" class="font-sans text-[11px] font-semibold tracking-[0.26em] uppercase text-pistaDeep">
           19 April 2027 • #KaShi
         </p>
 
@@ -745,42 +920,82 @@
             <path d="M84 14 Q120 2 156 14" stroke="#E89B2D" stroke-width="1.5" fill="none"/>
             <circle cx="120" cy="4" r="2.2" fill="#5A7F52"/>
           </svg>
-          <h2 class="font-display text-3xl sm:text-5xl text-walnutDeep leading-tight">
+          <h2 data-i18n="cdTitle" class="font-display text-3xl sm:text-5xl text-walnutDeep leading-tight">
             Counting Down to Forever
           </h2>
         </div>
 
-        <p class="mt-2 font-editorial italic text-lg sm:text-xl text-walnutMuted">
+        <p data-i18n="cdSubtitle" class="mt-2 font-editorial italic text-lg sm:text-xl text-walnutMuted">
           Jaimala at 8:30 PM (JAP-1 Ground) • Shubh Vivah starts from 9:00 PM (Mandap, Garden Lawns, Khukuri Niwas, JAP-1)
         </p>
 
-        <!-- 4 Ornate Walnut-Brown & Gold-Foil Recessed Counter Tiles -->
-        <div class="mt-8 grid grid-cols-4 gap-2.5 sm:gap-5 max-w-3xl mx-auto">
+        <!-- Stage 1: 4 Ornate Walnut-Brown & Gold-Foil Recessed Counter Tiles -->
+        <div id="countdownGrid" class="mt-8 grid grid-cols-4 gap-2.5 sm:gap-5 max-w-3xl mx-auto">
           <div class="rounded-t-[60px] rounded-b-xl walnut-gold-tile border-2 border-goldRoyal py-5 px-2">
             <div id="cdDays" class="font-engraved text-2xl sm:text-4xl font-bold text-goldBright">000</div>
-            <div class="mt-1 font-sans text-[9px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-pistaSoft">Days</div>
+            <div data-i18n="cdDaysLabel" class="mt-1 font-sans text-[9px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-pistaSoft">Days</div>
           </div>
           <div class="rounded-t-[60px] rounded-b-xl walnut-gold-tile border-2 border-goldRoyal py-5 px-2">
             <div id="cdHours" class="font-engraved text-2xl sm:text-4xl font-bold text-goldBright">00</div>
-            <div class="mt-1 font-sans text-[9px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-pistaSoft">Hours</div>
+            <div data-i18n="cdHoursLabel" class="mt-1 font-sans text-[9px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-pistaSoft">Hours</div>
           </div>
           <div class="rounded-t-[60px] rounded-b-xl walnut-gold-tile border-2 border-goldRoyal py-5 px-2">
             <div id="cdMins" class="font-engraved text-2xl sm:text-4xl font-bold text-goldBright">00</div>
-            <div class="mt-1 font-sans text-[9px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-pistaSoft">Minutes</div>
+            <div data-i18n="cdMinsLabel" class="mt-1 font-sans text-[9px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-pistaSoft">Minutes</div>
           </div>
           <div class="rounded-t-[60px] rounded-b-xl walnut-gold-tile border-2 border-goldRoyal py-5 px-2">
             <div id="cdSecs" class="font-engraved text-2xl sm:text-4xl font-bold text-goldBright">00</div>
-            <div class="mt-1 font-sans text-[9px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-pistaSoft">Seconds</div>
+            <div data-i18n="cdSecsLabel" class="mt-1 font-sans text-[9px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-pistaSoft">Seconds</div>
           </div>
+        </div>
+
+        <!-- Stage 2: Shubh Vivah Has Begun Banner -->
+        <div id="statusVivahBegun" class="hidden mt-8 max-w-2xl mx-auto rounded-2xl walnut-gold-tile border-2 border-goldBright px-6 py-7 sm:py-9 text-center">
+          <div class="flex items-center justify-center gap-3 mb-2">
+            <svg class="w-5 h-5 text-goldBright animate-pulse" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C13.8 5.2 14.5 7.6 12 10C9.5 7.6 10.2 5.2 12 2ZM5 13C5 16.9 8.1 20 12 20C15.9 20 19 16.9 19 13H5Z"/>
+            </svg>
+            <span data-i18n="statusVivahBadge" class="font-engraved text-[11px] tracking-[0.24em] uppercase text-pistaSoft font-semibold">Live Celebration</span>
+            <svg class="w-5 h-5 text-goldBright animate-pulse" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C13.8 5.2 14.5 7.6 12 10C9.5 7.6 10.2 5.2 12 2ZM5 13C5 16.9 8.1 20 12 20C15.9 20 19 16.9 19 13H5Z"/>
+            </svg>
+          </div>
+          <h3 data-i18n="statusVivahTitle" class="font-display text-3xl sm:text-5xl text-goldBright tracking-wide drop-shadow">
+            Shubh Vivah Has Begun
+          </h3>
+          <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-goldBright to-transparent mx-auto my-3"></div>
+          <p data-i18n="statusVivahSub" class="font-editorial italic text-base sm:text-lg text-creamSilk">
+            19 April 2027 • 9:00 PM onwards • Mandap, Garden Lawns, Khukuri Niwas, JAP-1
+          </p>
+        </div>
+
+        <!-- Stage 3: Happily Married Banner -->
+        <div id="statusHappilyMarried" class="hidden mt-8 max-w-2xl mx-auto rounded-2xl walnut-gold-tile border-2 border-goldBright px-6 py-7 sm:py-9 text-center">
+          <div class="flex items-center justify-center gap-3 mb-2">
+            <svg class="w-5 h-5 text-goldBright" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="hindi-fixed-font text-xs text-pistaSoft font-semibold">॥ शुभम् भवतु ॥</span>
+            <svg class="w-5 h-5 text-goldBright" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <h3 data-i18n="statusMarriedTitle" class="font-display text-3xl sm:text-5xl text-goldBright tracking-wide drop-shadow">
+            Happily Married
+          </h3>
+          <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-goldBright to-transparent mx-auto my-3"></div>
+          <p data-i18n="statusMarriedSub" class="font-editorial italic text-lg sm:text-xl text-creamSilk">
+            Shipra &amp; Karan Kumar • Forever Begins • #KaShi
+          </p>
         </div>
 
         <!-- Calendar Action Buttons -->
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <a id="googleCalBtn" target="_blank" rel="noopener" class="btn-gold-foil inline-flex items-center gap-2 px-6 py-3 rounded-full font-sans text-xs font-bold tracking-[0.15em] uppercase hover:scale-[1.02] transition">
-            <span>Add to Google Calendar</span>
+            <span data-i18n="addGoogleCal">Add to Google Calendar</span>
           </a>
           <button id="downloadIcsBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-walnutDeep border border-goldRoyal text-goldBright font-sans text-xs font-semibold tracking-[0.15em] uppercase hover:bg-walnutWarm transition">
-            <span>Download .ICS Invite</span>
+            <span data-i18n="downloadIcs">Download .ICS Invite</span>
           </button>
         </div>
       </div>
@@ -791,7 +1006,7 @@
     ======================================================= -->
     <section id="festivities" class="reveal space-y-7">
       <div class="text-center">
-        <p class="font-sans text-[11px] font-semibold tracking-[0.26em] uppercase text-pistaDeep">
+        <p data-i18n="festEyebrow" class="font-sans text-[11px] font-semibold tracking-[0.26em] uppercase text-pistaDeep">
           Auspicious Celebrations
         </p>
         <div class="mt-1 inline-flex flex-col items-center">
@@ -800,14 +1015,14 @@
             <path d="M68 14 Q100 2 132 14" stroke="#E89B2D" stroke-width="1.5" fill="none"/>
             <circle cx="100" cy="4" r="2.2" fill="#5A7F52"/>
           </svg>
-          <h2 class="font-display text-4xl sm:text-5xl text-walnutDeep">
+          <h2 data-i18n="festTitle" class="font-display text-4xl sm:text-5xl text-walnutDeep">
             Wedding Festivities
           </h2>
         </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <!-- 1. Haldi Ceremony -->
+        <!-- 1. पीत विहान — Haldi Ceremony -->
         <article class="jharokha-card p-1.5 bg-gradient-to-b from-goldRoyal via-pistaLight to-pistaFresh shadow-xl">
           <div class="jharokha-card h-full px-6 pt-10 pb-7 text-center border border-goldBurnished/70 flex flex-col items-center cream-card">
             <div class="w-16 h-16 rounded-full bg-pistaWash border-2 border-goldRoyal flex items-center justify-center shadow-sm">
@@ -819,23 +1034,26 @@
                 <path d="M18 39 H46" stroke="#F6E2A6" stroke-width="1.5"/>
               </svg>
             </div>
-            <h3 class="mt-4 font-indic text-2xl sm:text-3xl font-bold text-walnutDeep">Haldi Ceremony</h3>
+            <h3 class="mt-4 hindi-display-fixed text-3xl sm:text-4xl text-walnutDeep leading-tight">पीत विहान</h3>
+            <span data-i18n="haldiBadge" class="mt-2 inline-block px-3.5 py-1 rounded-full bg-sandstoneLight border border-goldBurnished/80 font-engraved text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-walnutWarm shadow-sm">
+              Haldi Ceremony
+            </span>
             <div class="w-14 h-[1px] bg-goldBurnished my-3"></div>
-            <p class="font-engraved text-xs font-semibold tracking-[0.14em] uppercase text-pistaDeep">
+            <p data-i18n="date18" class="font-engraved text-xs font-semibold tracking-[0.14em] uppercase text-pistaDeep">
               Sunday, 18 April 2027
             </p>
-            <p class="mt-1 font-editorial text-2xl font-bold text-walnutWarm">10:30 AM</p>
-            <p class="mt-1 font-editorial italic text-base text-walnutMuted">Garden Lawns, Khukuri Niwas, JAP-1</p>
+            <p data-i18n="haldiTime" class="mt-1 font-editorial text-2xl font-bold text-walnutWarm">10:30 AM</p>
+            <p data-i18n="venueLawns" class="mt-1 font-editorial italic text-base text-walnutMuted">Garden Lawns, Khukuri Niwas, JAP-1</p>
             <div class="mt-auto pt-5">
               <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pistaWash border border-goldBurnished/80 font-sans text-[11px] font-semibold text-walnutDeep">
                 <span class="w-3.5 h-3.5 rounded-full bg-[#EAB308] border border-walnutWarm/50"></span>
-                Dress Code: Wear Yellow
+                <span data-i18n="haldiDress">Dress Code: Wear Yellow</span>
               </span>
             </div>
           </div>
         </article>
 
-        <!-- 2. Mandap Pujan -->
+        <!-- 2. मंडप पूजन — Mandap Pujan -->
         <article class="jharokha-card p-1.5 bg-gradient-to-b from-goldRoyal via-pistaLight to-pistaFresh shadow-xl">
           <div class="jharokha-card h-full px-6 pt-10 pb-7 text-center border border-goldBurnished/70 flex flex-col items-center cream-card">
             <div class="w-16 h-16 rounded-full bg-pistaWash border-2 border-goldRoyal flex items-center justify-center shadow-sm">
@@ -847,23 +1065,26 @@
                 <path d="M20 38 H44" stroke="#F6E2A6" stroke-width="1.5"/>
               </svg>
             </div>
-            <h3 class="mt-4 font-indic text-2xl sm:text-3xl font-bold text-walnutDeep">Mandap Pujan</h3>
+            <h3 class="mt-4 hindi-display-fixed text-3xl sm:text-4xl text-walnutDeep leading-tight">मंडप पूजन</h3>
+            <span data-i18n="mandapBadge" class="mt-2 inline-block px-3.5 py-1 rounded-full bg-sandstoneLight border border-goldBurnished/80 font-engraved text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-walnutWarm shadow-sm">
+              Mandap Pujan
+            </span>
             <div class="w-14 h-[1px] bg-goldBurnished my-3"></div>
-            <p class="font-engraved text-xs font-semibold tracking-[0.14em] uppercase text-pistaDeep">
+            <p data-i18n="date18" class="font-engraved text-xs font-semibold tracking-[0.14em] uppercase text-pistaDeep">
               Sunday, 18 April 2027
             </p>
-            <p class="mt-1 font-editorial text-2xl font-bold text-walnutWarm">3:00 PM</p>
-            <p class="mt-1 font-editorial italic text-base text-walnutMuted">Garden Lawns, Khukuri Niwas, JAP-1</p>
+            <p data-i18n="mandapTime" class="mt-1 font-editorial text-2xl font-bold text-walnutWarm">3:00 PM</p>
+            <p data-i18n="venueLawns" class="mt-1 font-editorial italic text-base text-walnutMuted">Garden Lawns, Khukuri Niwas, JAP-1</p>
             <div class="mt-auto pt-5">
               <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pistaWash border border-goldBurnished/80 font-sans text-[11px] font-semibold text-walnutDeep">
                 <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-marigold to-goldRoyal border border-walnutWarm/50"></span>
-                Dress Code: Traditional Wear
+                <span data-i18n="mandapDress">Dress Code: Traditional Wear</span>
               </span>
             </div>
           </div>
         </article>
 
-        <!-- 3. Mehendi -->
+        <!-- 3. हरित बेला — Mehendi Ceremony -->
         <article class="jharokha-card p-1.5 bg-gradient-to-b from-goldRoyal via-pistaLight to-pistaFresh shadow-xl">
           <div class="jharokha-card h-full px-6 pt-10 pb-7 text-center border border-goldBurnished/70 flex flex-col items-center cream-card">
             <div class="w-16 h-16 rounded-full bg-pistaWash border-2 border-goldRoyal flex items-center justify-center shadow-sm">
@@ -873,23 +1094,26 @@
                 <circle cx="33" cy="34" r="2" fill="#F6E2A6"/>
               </svg>
             </div>
-            <h3 class="mt-4 font-indic text-2xl sm:text-3xl font-bold text-walnutDeep">Mehendi</h3>
+            <h3 class="mt-4 hindi-display-fixed text-3xl sm:text-4xl text-walnutDeep leading-tight">हरित बेला</h3>
+            <span data-i18n="mehendiBadge" class="mt-2 inline-block px-3.5 py-1 rounded-full bg-sandstoneLight border border-goldBurnished/80 font-engraved text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-walnutWarm shadow-sm">
+              Mehendi Ceremony
+            </span>
             <div class="w-14 h-[1px] bg-goldBurnished my-3"></div>
-            <p class="font-engraved text-xs font-semibold tracking-[0.14em] uppercase text-pistaDeep">
+            <p data-i18n="date18" class="font-engraved text-xs font-semibold tracking-[0.14em] uppercase text-pistaDeep">
               Sunday, 18 April 2027
             </p>
-            <p class="mt-1 font-editorial text-2xl font-bold text-walnutWarm">6:00 PM</p>
-            <p class="mt-1 font-editorial italic text-base text-walnutMuted">Garden Lawns, Khukuri Niwas, JAP-1</p>
+            <p data-i18n="mehendiTime" class="mt-1 font-editorial text-2xl font-bold text-walnutWarm">6:00 PM</p>
+            <p data-i18n="venueLawns" class="mt-1 font-editorial italic text-base text-walnutMuted">Garden Lawns, Khukuri Niwas, JAP-1</p>
             <div class="mt-auto pt-5">
               <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pistaWash border border-goldBurnished/80 font-sans text-[11px] font-semibold text-walnutDeep">
                 <span class="w-3.5 h-3.5 rounded-full bg-[#2E7D32] border border-walnutWarm/50"></span>
-                Dress Code: Wear Green
+                <span data-i18n="mehendiDress">Dress Code: Wear Green</span>
               </span>
             </div>
           </div>
         </article>
 
-        <!-- 4. Sangeet -->
+        <!-- 4. रात तरंग — Sangeet Night -->
         <article class="jharokha-card p-1.5 bg-gradient-to-b from-goldRoyal via-pistaLight to-pistaFresh shadow-xl">
           <div class="jharokha-card h-full px-6 pt-10 pb-7 text-center border border-goldBurnished/70 flex flex-col items-center cream-card">
             <div class="w-16 h-16 rounded-full bg-walnutDeep border-2 border-goldRoyal flex items-center justify-center shadow-sm">
@@ -900,23 +1124,26 @@
                 <path d="M24 26 L46 21" stroke="#E89B2D" stroke-width="1.8"/>
               </svg>
             </div>
-            <h3 class="mt-4 font-indic text-2xl sm:text-3xl font-bold text-walnutDeep">Sangeet</h3>
+            <h3 class="mt-4 hindi-display-fixed text-3xl sm:text-4xl text-walnutDeep leading-tight">रात तरंग</h3>
+            <span data-i18n="sangeetBadge" class="mt-2 inline-block px-3.5 py-1 rounded-full bg-walnutDeep/90 border border-goldRoyal font-engraved text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-goldBright shadow-sm">
+              Sangeet Night
+            </span>
             <div class="w-14 h-[1px] bg-goldBurnished my-3"></div>
-            <p class="font-engraved text-xs font-semibold tracking-[0.14em] uppercase text-pistaDeep">
+            <p data-i18n="date18" class="font-engraved text-xs font-semibold tracking-[0.14em] uppercase text-pistaDeep">
               Sunday, 18 April 2027
             </p>
-            <p class="mt-1 font-editorial text-2xl font-bold text-walnutWarm">8:30 PM onwards</p>
-            <p class="mt-1 font-editorial italic text-base text-walnutMuted">Garden Lawns, Khukuri Niwas, JAP-1</p>
+            <p data-i18n="sangeetTime" class="mt-1 font-editorial text-2xl font-bold text-walnutWarm">8:30 PM onwards</p>
+            <p data-i18n="venueLawns" class="mt-1 font-editorial italic text-base text-walnutMuted">Garden Lawns, Khukuri Niwas, JAP-1</p>
             <div class="mt-auto pt-5">
               <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-walnutDeep border border-goldRoyal font-sans text-[11px] font-semibold text-goldBright">
                 <span class="w-3.5 h-3.5 rounded-full border border-goldBright" style="background: linear-gradient(135deg, #1E130D 55%, #C89B3C 100%);"></span>
-                Dress Code: Dark Attire
+                <span data-i18n="sangeetDress">Dress Code: Dark Attire</span>
               </span>
             </div>
           </div>
         </article>
 
-        <!-- 5. Baraat, Jaimala & Shubh Vivah (Featured Full-Width Gold & Creamish Beige Jharokha) -->
+        <!-- 5. बारात, जयमाला एवं शुभ विवाह (Featured Full-Width Gold & Creamish Beige Jharokha) -->
         <article class="sm:col-span-2 max-w-xl mx-auto w-full jharokha-card p-2 bg-gradient-to-b from-goldBright via-goldRoyal to-goldDeep shadow-2xl">
           <div class="jharokha-card h-full px-6 sm:px-10 pt-10 pb-8 text-center border border-goldRoyal flex flex-col items-center bg-gradient-to-b from-creamSilk via-sandstoneLight to-pistaWash/70">
             <div class="w-16 h-16 rounded-full bg-walnutDeep border-2 border-goldBright flex items-center justify-center shadow-md">
@@ -927,18 +1154,21 @@
                 <circle cx="32" cy="21" r="3" fill="#A3C696"/>
               </svg>
             </div>
-            <h3 class="mt-4 font-indic text-2xl sm:text-3xl font-bold text-walnutDeep">Baraat, Jaimala &amp; Shubh Vivah</h3>
+            <h3 class="mt-4 hindi-display-fixed text-3xl sm:text-4xl text-walnutDeep leading-tight">बारात, जयमाला एवं शुभ विवाह</h3>
+            <span data-i18n="vivahBadge" class="mt-2 inline-block px-3.5 py-1 rounded-full bg-walnutDeep/90 border border-goldRoyal font-engraved text-[10px] sm:text-[11px] font-bold tracking-[0.16em] uppercase text-goldBright shadow-sm">
+              Baraat, Jaimala &amp; Wedding
+            </span>
             <div class="w-16 h-[1px] bg-goldRoyal my-3"></div>
-            <p class="font-engraved text-xs font-semibold tracking-[0.14em] uppercase text-pistaDeep">
+            <p data-i18n="date19" class="font-engraved text-xs font-semibold tracking-[0.14em] uppercase text-pistaDeep">
               Monday, 19 April 2027
             </p>
             <div class="mt-3 space-y-1.5 font-editorial text-lg sm:text-xl text-walnutWarm">
-              <p><strong class="text-walnutDeep">Baraat:</strong> 7:00 PM</p>
-              <p>
+              <p data-i18n-html="vivahBaraatLine"><strong class="text-walnutDeep">Baraat:</strong> 7:00 PM</p>
+              <p data-i18n-html="vivahJaimalaLine">
                 <strong class="text-walnutDeep">Jaimala:</strong> <span class="text-goldDeep font-bold">8:30 PM</span>
                 <span class="block sm:inline italic text-base text-walnutMuted">at JAP-1 Ground</span>
               </p>
-              <p>
+              <p data-i18n-html="vivahMainLine">
                 <strong class="text-walnutDeep">Shubh Vivah:</strong> <span class="text-goldDeep font-bold">starts from 9:00 PM</span>
                 <span class="block italic text-base text-walnutMuted">Wedding Ceremonies at the Mandap in Garden Lawns, Khukuri Niwas, JAP-1</span>
               </p>
@@ -946,7 +1176,7 @@
             <div class="mt-auto pt-5">
               <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-walnutDeep border border-goldRoyal font-sans text-[11px] font-semibold text-goldBright">
                 <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-marigold to-goldBright border border-goldBright"></span>
-                Dress Code: Traditional
+                <span data-i18n="vivahDress">Dress Code: Traditional</span>
               </span>
             </div>
           </div>
@@ -955,7 +1185,7 @@
     </section>
 
     <!-- =======================================================
-         SYMMETRICAL CEREMONIAL ROYAL ELEPHANT SVG DIVIDER
+         SYMMETRICAL CEREMONIAL ELEPHANT SVG DIVIDER
     ======================================================= -->
     <div class="flex items-center justify-center py-1" aria-hidden="true">
       <svg class="w-full max-w-md h-12" viewBox="0 0 420 54" fill="none">
@@ -1021,26 +1251,26 @@
 
           <!-- Venue Details Card -->
           <div class="p-6 sm:p-8 flex flex-col justify-center text-center md:text-left cream-card">
-            <p class="font-sans text-[11px] font-semibold tracking-[0.24em] uppercase text-pistaDeep">
+            <p data-i18n="venueEyebrow" class="font-sans text-[11px] font-semibold tracking-[0.24em] uppercase text-pistaDeep">
               Venue &amp; Directions
             </p>
-            <h2 class="mt-2 font-display text-3xl sm:text-4xl text-walnutDeep">
+            <h2 data-i18n="venueTitle" class="mt-2 font-display text-3xl sm:text-4xl text-walnutDeep">
               Jharkhand Armed Police - 1 (JAP-1), Doranda
             </h2>
-            <p class="mt-2 font-editorial text-lg font-semibold text-walnutBody">
+            <p data-i18n="venueCity" class="mt-2 font-editorial text-lg font-semibold text-walnutBody">
               Doranda, Ranchi, Jharkhand
             </p>
             <div class="mt-3 space-y-1.5 font-sans text-xs text-walnutMuted">
-              <p><strong class="text-walnutDeep">Jaimala (19 Apr, 8:30 PM):</strong> JAP-1 Ground</p>
-              <p><strong class="text-walnutDeep">Pre-Wedding Festivities &amp; Wedding Ceremonies (from 9:00 PM):</strong> Mandap in Garden Lawns, Khukuri Niwas, JAP-1</p>
+              <p data-i18n-html="venueJaimalaNote"><strong class="text-walnutDeep">Jaimala (19 Apr, 8:30 PM):</strong> JAP-1 Ground</p>
+              <p data-i18n-html="venueMandapNote"><strong class="text-walnutDeep">Pre-Wedding Festivities &amp; Wedding Ceremonies (from 9:00 PM):</strong> Mandap in Garden Lawns, Khukuri Niwas, JAP-1</p>
             </div>
 
             <div class="mt-6 flex flex-wrap justify-center md:justify-start gap-3">
               <a href="https://www.google.com/maps/search/?api=1&query=Jharkhand+Armed+Police+-+1+Doranda+Ranchi" target="_blank" rel="noopener" class="btn-gold-foil inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-sans text-xs font-bold tracking-[0.14em] uppercase hover:scale-[1.02] transition">
-                <span>Open in Google Maps</span>
+                <span data-i18n="openMapsBtn">Open in Google Maps</span>
               </a>
               <button id="copyAddressBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-walnutDeep border border-goldRoyal text-goldBright font-sans text-xs font-semibold tracking-[0.14em] uppercase hover:bg-walnutWarm transition">
-                <span>Copy Address</span>
+                <span data-i18n="copyAddressBtn">Copy Address</span>
               </button>
             </div>
           </div>
@@ -1049,7 +1279,7 @@
     </section>
 
     <!-- =======================================================
-         SYMMETRICAL CEREMONIAL ROYAL ELEPHANT SVG DIVIDER
+         SYMMETRICAL CEREMONIAL ELEPHANT SVG DIVIDER
     ======================================================= -->
     <div class="flex items-center justify-center py-1" aria-hidden="true">
       <svg class="w-full max-w-md h-12" viewBox="0 0 420 54" fill="none">
@@ -1072,13 +1302,13 @@
     </div>
 
     <!-- =======================================================
-         SECTION 5: RSVP & DUAL HOST CONTACTS (NO NUMBER OF GUESTS FIELD)
+         SECTION 5: RSVP & DUAL HOST CONTACTS (WIRED TO GOOGLE SHEETS)
     ======================================================= -->
     <section id="rsvp" class="reveal walnut-frame rounded-3xl p-2.5 sm:p-4">
       <div class="pichwai-mosaic-border rounded-2xl p-2 sm:p-4 border border-goldBright/90">
         <div class="rounded-xl border border-goldBurnished/75 cream-card p-6 sm:p-10 max-w-3xl mx-auto">
           <div class="text-center">
-            <p class="font-sans text-[11px] font-semibold tracking-[0.26em] uppercase text-pistaDeep">
+            <p data-i18n="rsvpEyebrow" class="font-sans text-[11px] font-semibold tracking-[0.26em] uppercase text-pistaDeep">
               RSVP &amp; Warm Blessings
             </p>
             <div class="mt-1 inline-flex flex-col items-center">
@@ -1087,123 +1317,170 @@
                 <path d="M68 14 Q100 2 132 14" stroke="#E89B2D" stroke-width="1.5" fill="none"/>
                 <circle cx="100" cy="4" r="2.2" fill="#5A7F52"/>
               </svg>
-              <h2 class="font-display text-4xl sm:text-5xl text-walnutDeep">
+              <h2 data-i18n="rsvpTitle" class="font-display text-4xl sm:text-5xl text-walnutDeep">
                 Kindly Respond
               </h2>
             </div>
-            <p class="mt-2 font-editorial italic text-lg text-walnutMuted">
+            <p data-i18n="rsvpSubtitle" class="mt-2 font-editorial italic text-lg text-walnutMuted">
               Kindly confirm your presence so we may welcome you with love.
             </p>
           </div>
 
-          <!-- Clean Interactive RSVP Form (No Number of Guests Field) -->
+          <!-- Clean Interactive RSVP Form (Wired to Google Sheets) -->
           <form id="rsvpForm" class="mt-8 space-y-5">
-            <!-- 1. Full Name -->
-            <div>
-              <label for="guestName" class="block font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-walnutDeep mb-1.5">
-                Full Name *
-              </label>
-              <input id="guestName" type="text" required placeholder="Enter your full name" class="w-full rounded-xl border border-pistaLight bg-creamSilk px-4 py-3 font-sans text-sm text-walnutDeep placeholder:text-walnutMuted/70 focus:outline-none focus:border-goldRoyal focus:ring-1 focus:ring-goldRoyal" />
+            <!-- 1. Full Name & Phone Number -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="guestName" data-i18n="labelName" class="block font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-walnutDeep mb-1.5">
+                  Full Name *
+                </label>
+                <input id="guestName" type="text" required placeholder="Enter your full name" class="w-full rounded-xl border border-pistaLight bg-creamSilk px-4 py-3 font-sans text-sm text-walnutDeep placeholder:text-walnutMuted/70 focus:outline-none focus:border-goldRoyal focus:ring-1 focus:ring-goldRoyal" />
+              </div>
+              <div>
+                <label for="guestPhone" data-i18n="labelPhone" class="block font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-walnutDeep mb-1.5">
+                  Phone Number (Optional)
+                </label>
+                <input id="guestPhone" type="tel" placeholder="+91 98765 43210" class="w-full rounded-xl border border-pistaLight bg-creamSilk px-4 py-3 font-sans text-sm text-walnutDeep placeholder:text-walnutMuted/70 focus:outline-none focus:border-goldRoyal focus:ring-1 focus:ring-goldRoyal" />
+              </div>
             </div>
 
-            <!-- 2. Will You Attend? -->
+            <!-- 2. Tactile लड़कीवाले / लड़केवाले Side Selector -->
             <div>
-              <span class="block font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-walnutDeep mb-2">
+              <span data-i18n="labelSide" class="block font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-walnutDeep mb-2">
+                Which Side Are You Joining From?
+              </span>
+              <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                <!-- लड़कीवाले (Bride's Side) -->
+                <label id="sideCardLadkiwale" class="side-card is-selected relative flex flex-col items-center justify-center rounded-2xl border-2 border-pistaLight bg-creamSilk px-3 py-4 cursor-pointer text-center hover:border-goldRoyal">
+                  <input type="radio" name="guestSide" value="लड़कीवाले" checked class="sr-only" />
+                  <span class="side-check absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-goldBright text-walnutDeep flex items-center justify-center text-[11px] font-bold opacity-0 scale-75 transition">✓</span>
+                  <svg class="w-8 h-8 mb-1.5" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M24 7 C27 12 27 16 24 19 C21 16 21 12 24 7Z" fill="#E89B2D"/>
+                    <path d="M16 18 C11 15 11 11 16 11 C19 12 19 16 16 18Z" fill="#7EA673"/>
+                    <path d="M32 18 C37 15 37 11 32 11 C29 12 29 16 32 18Z" fill="#7EA673"/>
+                    <path d="M15 21 H33 L36 33 C36 38 30 41 24 41 C18 41 12 38 12 33 Z" fill="#C89B3C" stroke="#F6E2A6" stroke-width="1.5"/>
+                  </svg>
+                  <span class="side-title hindi-fixed-font text-xl sm:text-2xl font-bold text-walnutDeep leading-tight">लड़कीवाले</span>
+                  <span data-i18n="sideBrideSub" class="side-sub mt-0.5 font-sans text-[10px] font-semibold tracking-[0.12em] uppercase text-pistaDeep">Bride's Side • Shipra</span>
+                </label>
+
+                <!-- लड़केवाले (Groom's Side) -->
+                <label id="sideCardLadkewale" class="side-card relative flex flex-col items-center justify-center rounded-2xl border-2 border-pistaLight bg-creamSilk px-3 py-4 cursor-pointer text-center hover:border-goldRoyal">
+                  <input type="radio" name="guestSide" value="लड़केवाले" class="sr-only" />
+                  <span class="side-check absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-goldBright text-walnutDeep flex items-center justify-center text-[11px] font-bold opacity-0 scale-75 transition">✓</span>
+                  <svg class="w-8 h-8 mb-1.5" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <path d="M11 30 C11 19 17 13 24 13 C31 13 37 19 37 30 Z" fill="#E89B2D" stroke="#F6E2A6" stroke-width="1.5"/>
+                    <path d="M13 27 Q24 21 35 27" stroke="#FAF5E8" stroke-width="1.4" fill="none"/>
+                    <path d="M24 13 L28 6 L31 14" stroke="#F6E2A6" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                    <rect x="9" y="29" width="30" height="5" rx="2.5" fill="#C89B3C" stroke="#F6E2A6" stroke-width="1.2"/>
+                  </svg>
+                  <span class="side-title hindi-fixed-font text-xl sm:text-2xl font-bold text-walnutDeep leading-tight">लड़केवाले</span>
+                  <span data-i18n="sideGroomSub" class="side-sub mt-0.5 font-sans text-[10px] font-semibold tracking-[0.12em] uppercase text-pistaDeep">Groom's Side • Karan</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 3. Will You Attend? -->
+            <div>
+              <span data-i18n="labelAttend" class="block font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-walnutDeep mb-2">
                 Will You Attend?
               </span>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <label class="flex items-center gap-3 rounded-xl border border-pistaLight bg-creamSilk px-4 py-3 cursor-pointer hover:border-goldRoyal transition">
                   <input type="radio" name="attendance" value="Joyfully Accepts" checked class="accent-[#5A7F52] w-4 h-4" />
-                  <span class="font-sans text-sm font-medium text-walnutDeep">Joyfully Accepts</span>
+                  <span data-i18n="attendYes" class="font-sans text-sm font-medium text-walnutDeep">Joyfully Accepts</span>
                 </label>
                 <label class="flex items-center gap-3 rounded-xl border border-pistaLight bg-creamSilk px-4 py-3 cursor-pointer hover:border-goldRoyal transition">
                   <input type="radio" name="attendance" value="Regretfully Declines" class="accent-[#5A7F52] w-4 h-4" />
-                  <span class="font-sans text-sm font-medium text-walnutDeep">Regretfully Declines</span>
+                  <span data-i18n="attendNo" class="font-sans text-sm font-medium text-walnutDeep">Regretfully Declines</span>
                 </label>
               </div>
             </div>
 
-            <!-- 3. Festivities Attending Checkboxes -->
+            <!-- 4. Festivities Attending Checkboxes (Canonical Values Match Google Sheet Dashboard) -->
             <div>
-              <span class="block font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-walnutDeep mb-2">
+              <span data-i18n="labelEvents" class="block font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-walnutDeep mb-2">
                 Festivities Attending
               </span>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <label class="flex items-center gap-2.5 rounded-xl border border-pistaLight bg-creamSilk px-3.5 py-2.5 cursor-pointer text-xs font-medium text-walnutBody">
-                  <input type="checkbox" name="events" value="Haldi Ceremony (18 Apr, 10:30 AM)" checked class="accent-[#5A7F52]" />
-                  <span>Haldi Ceremony (18 Apr, 10:30 AM)</span>
+                  <input type="checkbox" name="events" value="पीत विहान — Haldi (18 Apr, 10:30 AM)" checked class="accent-[#5A7F52]" />
+                  <span data-i18n="chkHaldi">पीत विहान — Haldi (18 Apr, 10:30 AM)</span>
                 </label>
                 <label class="flex items-center gap-2.5 rounded-xl border border-pistaLight bg-creamSilk px-3.5 py-2.5 cursor-pointer text-xs font-medium text-walnutBody">
                   <input type="checkbox" name="events" value="Mandap Pujan (18 Apr, 3:00 PM)" checked class="accent-[#5A7F52]" />
-                  <span>Mandap Pujan (18 Apr, 3:00 PM)</span>
+                  <span data-i18n="chkMandap">मंडप पूजन — Mandap Pujan (18 Apr, 3:00 PM)</span>
                 </label>
                 <label class="flex items-center gap-2.5 rounded-xl border border-pistaLight bg-creamSilk px-3.5 py-2.5 cursor-pointer text-xs font-medium text-walnutBody">
-                  <input type="checkbox" name="events" value="Mehendi (18 Apr, 6:00 PM)" checked class="accent-[#5A7F52]" />
-                  <span>Mehendi (18 Apr, 6:00 PM)</span>
+                  <input type="checkbox" name="events" value="हरित बेला — Mehendi (18 Apr, 6:00 PM)" checked class="accent-[#5A7F52]" />
+                  <span data-i18n="chkMehendi">हरित बेला — Mehendi (18 Apr, 6:00 PM)</span>
                 </label>
                 <label class="flex items-center gap-2.5 rounded-xl border border-pistaLight bg-creamSilk px-3.5 py-2.5 cursor-pointer text-xs font-medium text-walnutBody">
-                  <input type="checkbox" name="events" value="Sangeet (18 Apr, 8:30 PM)" checked class="accent-[#5A7F52]" />
-                  <span>Sangeet (18 Apr, 8:30 PM)</span>
+                  <input type="checkbox" name="events" value="रात तरंग — Sangeet (18 Apr, 8:30 PM)" checked class="accent-[#5A7F52]" />
+                  <span data-i18n="chkSangeet">रात तरंग — Sangeet (18 Apr, 8:30 PM)</span>
                 </label>
                 <label class="sm:col-span-2 flex items-center gap-2.5 rounded-xl border border-pistaLight bg-creamSilk px-3.5 py-2.5 cursor-pointer text-xs font-medium text-walnutBody">
-                  <input type="checkbox" name="events" value="Jaimala & Shubh Vivah (19 Apr, 8:30 PM onwards)" checked class="accent-[#5A7F52]" />
-                  <span>Jaimala &amp; Shubh Vivah (19 Apr, 8:30 PM onwards)</span>
+                  <input type="checkbox" name="events" value="Baraat, Jaimala & Shubh Vivah (19 Apr, 7:00 PM onwards)" checked class="accent-[#5A7F52]" />
+                  <span data-i18n="chkVivah">शुभ विवाह — Baraat, Jaimala &amp; Wedding (19 Apr, 7:00 PM onwards)</span>
                 </label>
               </div>
             </div>
 
-            <!-- 4. Blessings / Message for the Couple -->
+            <!-- 5. Blessings / Message for the Couple -->
             <div>
-              <label for="guestMessage" class="block font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-walnutDeep mb-1.5">
+              <label for="guestMessage" data-i18n="labelMessage" class="block font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-walnutDeep mb-1.5">
                 Blessings / Message for the Couple (Optional)
               </label>
               <textarea id="guestMessage" rows="3" placeholder="Share your warm blessings for Shipra & Karan..." class="w-full rounded-xl border border-pistaLight bg-creamSilk px-4 py-3 font-sans text-sm text-walnutDeep placeholder:text-walnutMuted/70 focus:outline-none focus:border-goldRoyal focus:ring-1 focus:ring-goldRoyal"></textarea>
             </div>
 
             <div class="text-center pt-2">
-              <button type="submit" class="btn-gold-foil inline-flex items-center justify-center px-9 py-3.5 rounded-full font-sans text-xs font-bold tracking-[0.2em] uppercase hover:scale-[1.02] active:scale-[0.98] transition">
-                Confirm RSVP
+              <button id="rsvpSubmitBtn" type="submit" class="btn-gold-foil inline-flex items-center justify-center px-9 py-3.5 rounded-full font-sans text-xs font-bold tracking-[0.2em] uppercase hover:scale-[1.02] active:scale-[0.98] transition disabled:opacity-60 disabled:cursor-not-allowed">
+                <span data-i18n="submitRsvpBtn">Confirm RSVP</span>
               </button>
             </div>
           </form>
 
           <!-- Personalized Confirmation Card -->
           <div id="rsvpConfirmPanel" class="hidden mt-8 rounded-2xl border-2 border-goldRoyal bg-pistaWash p-6 text-center space-y-4 shadow-md">
-            <p class="font-display text-goldDeep text-xl">॥ धन्यवाद ॥</p>
+            <p class="hindi-display-fixed text-goldDeep text-xl">॥ धन्यवाद ॥</p>
             <h3 id="rsvpConfirmTitle" class="font-display text-3xl text-walnutDeep">Thank You!</h3>
             <p id="rsvpConfirmSummary" class="font-editorial text-lg font-semibold text-walnutBody"></p>
+            <p data-i18n="rsvpSavedNote" class="font-sans text-xs font-semibold text-pistaDeep">
+              ✓ Your RSVP has been recorded in our wedding guestbook.
+            </p>
             <div class="pt-2 flex flex-wrap justify-center gap-3">
               <a id="waForwardAbhigyan" target="_blank" rel="noopener" class="btn-gold-foil px-5 py-2.5 rounded-full font-sans text-[11px] font-bold tracking-[0.14em] uppercase">
-                Send via WhatsApp (Abhigyan)
+                <span data-i18n="waBtnAbhigyan">Send via WhatsApp (Abhigyan)</span>
               </a>
               <a id="waForwardPrashant" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-walnutDeep border border-goldRoyal text-goldBright font-sans text-[11px] font-semibold tracking-[0.14em] uppercase">
-                Send via WhatsApp (Prashant)
+                <span data-i18n="waBtnPrashant">Send via WhatsApp (Prashant)</span>
               </a>
             </div>
           </div>
 
-          <!-- Divider -->
-          <div class="my-9 flex items-center justify-center gap-4">
-            <span class="w-16 h-[1px] bg-beigeBorder"></span>
-            <span class="font-sans text-[10px] font-semibold tracking-[0.24em] uppercase text-walnutMuted">RSVP Host Contacts</span>
-            <span class="w-16 h-[1px] bg-beigeBorder"></span>
+          <!-- Divider (Optically Centered Across All Screen Widths) -->
+          <div class="my-9 flex items-center justify-center gap-3 sm:gap-4">
+            <span class="flex-1 max-w-[4rem] h-[1px] bg-beigeBorder"></span>
+            <span data-i18n="hostDivider" class="font-sans text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] pl-[0.22em] uppercase text-walnutMuted text-center leading-snug">RSVP Host Contacts</span>
+            <span class="flex-1 max-w-[4rem] h-[1px] bg-beigeBorder"></span>
           </div>
 
           <!-- Dual Host Contact Cards Side-by-Side -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <!-- Host 1: Abhigyan Anand -->
             <div class="rounded-2xl bg-creamSilk border-2 border-pistaLight p-5 text-center shadow-sm">
-              <p class="font-sans text-[10px] font-semibold tracking-[0.22em] uppercase text-pistaDeep">RSVP Host</p>
-              <h3 class="mt-1 font-display text-2xl text-walnutDeep">Abhigyan Anand</h3>
+              <p data-i18n="hostLabel" class="font-sans text-[10px] font-semibold tracking-[0.22em] pl-[0.22em] uppercase text-pistaDeep">RSVP Host</p>
+              <h3 data-i18n="host1Name" class="mt-1 font-display text-2xl text-walnutDeep">Abhigyan Anand</h3>
               <p class="mt-1 font-engraved text-sm font-semibold text-walnutWarm tracking-wider">+91 77399 28140</p>
               <div class="mt-4 flex flex-wrap justify-center gap-2">
-                <a href="tel:+917739928140" class="px-3.5 py-2 rounded-full bg-pistaWash border border-goldBurnished text-walnutDeep font-sans text-[11px] font-semibold hover:bg-pistaSoft transition">
+                <a href="tel:+917739928140" data-i18n="callBtn" class="px-3.5 py-2 rounded-full bg-pistaWash border border-goldBurnished text-walnutDeep font-sans text-[11px] font-semibold hover:bg-pistaSoft transition">
                   Call
                 </a>
-                <button type="button" data-copy="+91 77399 28140" class="copy-num-btn px-3.5 py-2 rounded-full bg-sandstoneLight border border-beigeBorder text-walnutDeep font-sans text-[11px] font-semibold hover:border-goldRoyal transition">
+                <button type="button" data-copy="+91 77399 28140" data-i18n="copyNumBtn" class="copy-num-btn px-3.5 py-2 rounded-full bg-sandstoneLight border border-beigeBorder text-walnutDeep font-sans text-[11px] font-semibold hover:border-goldRoyal transition">
                   Copy Number
                 </button>
-                <a href="https://wa.me/917739928140?text=Namaste%20Abhigyan%2C%20we%20are%20delighted%20to%20RSVP%20for%20Shipra%20%26%20Karan%20Kumar%27s%20Wedding%20(%23KaShi)!" target="_blank" rel="noopener" class="btn-gold-foil px-3.5 py-2 rounded-full font-sans text-[11px] font-bold">
+                <a href="https://wa.me/917739928140?text=Namaste%20Abhigyan%2C%20we%20are%20delighted%20to%20RSVP%20for%20Shipra%20%26%20Karan%20Kumar%27s%20Wedding%20(%23KaShi)!" target="_blank" rel="noopener" data-i18n="waRsvpBtn" class="btn-gold-foil px-3.5 py-2 rounded-full font-sans text-[11px] font-bold">
                   WhatsApp RSVP
                 </a>
               </div>
@@ -1211,17 +1488,17 @@
 
             <!-- Host 2: Prashant Kumar Singh -->
             <div class="rounded-2xl bg-creamSilk border-2 border-pistaLight p-5 text-center shadow-sm">
-              <p class="font-sans text-[10px] font-semibold tracking-[0.22em] uppercase text-pistaDeep">RSVP Host</p>
-              <h3 class="mt-1 font-display text-2xl text-walnutDeep">Prashant Kumar Singh</h3>
+              <p data-i18n="hostLabel" class="font-sans text-[10px] font-semibold tracking-[0.22em] pl-[0.22em] uppercase text-pistaDeep">RSVP Host</p>
+              <h3 data-i18n="host2Name" class="mt-1 font-display text-2xl text-walnutDeep">Prashant Kumar Singh</h3>
               <p class="mt-1 font-engraved text-sm font-semibold text-walnutWarm tracking-wider">+91 62006 64537</p>
               <div class="mt-4 flex flex-wrap justify-center gap-2">
-                <a href="tel:+916200664537" class="px-3.5 py-2 rounded-full bg-pistaWash border border-goldBurnished text-walnutDeep font-sans text-[11px] font-semibold hover:bg-pistaSoft transition">
+                <a href="tel:+916200664537" data-i18n="callBtn" class="px-3.5 py-2 rounded-full bg-pistaWash border border-goldBurnished text-walnutDeep font-sans text-[11px] font-semibold hover:bg-pistaSoft transition">
                   Call
                 </a>
-                <button type="button" data-copy="+91 62006 64537" class="copy-num-btn px-3.5 py-2 rounded-full bg-sandstoneLight border border-beigeBorder text-walnutDeep font-sans text-[11px] font-semibold hover:border-goldRoyal transition">
+                <button type="button" data-copy="+91 62006 64537" data-i18n="copyNumBtn" class="copy-num-btn px-3.5 py-2 rounded-full bg-sandstoneLight border border-beigeBorder text-walnutDeep font-sans text-[11px] font-semibold hover:border-goldRoyal transition">
                   Copy Number
                 </button>
-                <a href="https://wa.me/916200664537?text=Namaste%20Prashant%2C%20we%20are%20delighted%20to%20RSVP%20for%20Shipra%20%26%20Karan%20Kumar%27s%20Wedding%20(%23KaShi)!" target="_blank" rel="noopener" class="btn-gold-foil px-3.5 py-2 rounded-full font-sans text-[11px] font-bold">
+                <a href="https://wa.me/916200664537?text=Namaste%20Prashant%2C%20we%20are%20delighted%20to%20RSVP%20for%20Shipra%20%26%20Karan%20Kumar%27s%20Wedding%20(%23KaShi)!" target="_blank" rel="noopener" data-i18n="waRsvpBtn" class="btn-gold-foil px-3.5 py-2 rounded-full font-sans text-[11px] font-bold">
                   WhatsApp RSVP
                 </a>
               </div>
@@ -1232,7 +1509,7 @@
     </section>
 
     <!-- =======================================================
-         ROYAL FOOTER WITH CUSTOM #KaShi SEAL
+         FOOTER WITH CUSTOM #KaShi SEAL
     ======================================================= -->
     <footer class="rounded-3xl p-2 bg-gradient-to-r from-pistaSoft via-pistaLight to-pistaSoft border-2 border-goldRoyal shadow-lg mb-12">
       <div class="rounded-2xl cream-card p-6 sm:p-8 text-center space-y-3 border border-goldBurnished/65">
@@ -1245,15 +1522,15 @@
           />
           <span style="display:none;" class="font-display text-base text-walnutDeep">#KaShi</span>
         </div>
-        <p class="font-editorial italic text-xl font-semibold text-walnutDeep">
+        <p data-i18n="footerBlessing" class="font-editorial italic text-xl font-semibold text-walnutDeep">
           With Love &amp; Blessings — Malviya &amp; Singh Families
         </p>
-        <p class="font-engraved text-xs tracking-[0.2em] uppercase text-walnutMuted">
+        <p data-i18n="footerMeta" class="font-engraved text-xs tracking-[0.2em] uppercase text-walnutMuted">
           Shipra &amp; Karan Kumar • 19 April 2027 • Ranchi
         </p>
         <div class="pt-1">
           <button id="replayDoorsFooterBtn" type="button" class="px-5 py-2 rounded-full border border-goldBurnished bg-pistaWash text-walnutDeep font-sans text-[11px] font-semibold tracking-[0.18em] uppercase hover:bg-pistaSoft transition">
-            Replay Palace Doors
+            <span data-i18n="replayDoors">Replay Doors</span>
           </button>
         </div>
       </div>
@@ -1277,28 +1554,297 @@
 
   <script>
     /* =========================================================
-       1. TOAST NOTIFICATION & CLIPBOARD HELPER
+       0. GOOGLE APPS SCRIPT LIVE ENDPOINT
     ========================================================= */
-    const toastEl = document.getElementById('toast');
-    let toastTimer = null;
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwbbAxSw7kr5q9UsrNNSbxAIrgynktQx2t6cAUdGSdKVdw4_byW015uRdNxRbAOpXZU/exec';
 
-    function showToast(msg) {
+    /* =========================================================
+       1. BILINGUAL DICTIONARY (ENGLISH & HINDI)
+    ========================================================= */
+    let currentLang = 'en';
+
+    const i18n = {
+      en: {
+        pageTitle: 'Shipra & Karan Kumar (#KaShi) — Wedding Invitation | 19 April 2027',
+        doorPeekNames: 'Shipra & Karan',
+        doorPeekWelcome: 'Welcome',
+        openDoorBtn: 'Open Wedding Invitation',
+        doorSubtitle: 'Shipra & Karan Kumar • Shubh Vivah',
+        navInvitation: 'Invitation',
+        navCountdown: 'Countdown',
+        navFestivities: 'Festivities',
+        navVenue: 'Venue',
+        navRsvp: 'RSVP',
+        replayDoors: 'Replay Doors',
+        heroBlessing: 'With the heavenly blessings of Baba Baidyanath, Lord Ganesha, and our elders, our families joyfully request the honour of your presence at the wedding celebrations of',
+        brideName: 'Shipra',
+        brideRole: 'Beloved Daughter of',
+        brideParents: 'Shrimati Seema Malviya & Shri Rabindra Kumar Malviya',
+        coupleJoiner: '&',
+        groomName: 'Karan Kumar',
+        groomRole: 'Beloved Son of',
+        groomParents: 'Shrimati Pinky Singh & Shri Shambhu Singh',
+        heroBannerDate: 'Monday, 19 April 2027',
+        heroBannerJaimala: 'Jaimala at <span class="text-goldDeep">8:30 PM</span> • JAP-1 Ground',
+        heroBannerVivah: 'Shubh Vivah starts from <span class="text-goldDeep">9:00 PM</span>',
+        heroBannerVenue: 'Wedding Ceremonies at the Mandap in Garden Lawns, Khukuri Niwas, JAP-1',
+        cdEyebrow: '19 April 2027 • #KaShi',
+        cdTitle: 'Counting Down to Forever',
+        cdSubtitle: 'Jaimala at 8:30 PM (JAP-1 Ground) • Shubh Vivah starts from 9:00 PM (Mandap, Garden Lawns, Khukuri Niwas, JAP-1)',
+        cdDaysLabel: 'Days',
+        cdHoursLabel: 'Hours',
+        cdMinsLabel: 'Minutes',
+        cdSecsLabel: 'Seconds',
+        statusVivahBadge: 'Live Celebration',
+        statusVivahTitle: 'Shubh Vivah Has Begun',
+        statusVivahSub: '19 April 2027 • 9:00 PM onwards • Mandap, Garden Lawns, Khukuri Niwas, JAP-1',
+        statusMarriedTitle: 'Happily Married',
+        statusMarriedSub: 'Shipra & Karan Kumar • Forever Begins • #KaShi',
+        addGoogleCal: 'Add to Google Calendar',
+        downloadIcs: 'Download .ICS Invite',
+        festEyebrow: 'Auspicious Celebrations',
+        festTitle: 'Wedding Festivities',
+        haldiBadge: 'Haldi Ceremony',
+        mandapBadge: 'Mandap Pujan',
+        mehendiBadge: 'Mehendi Ceremony',
+        sangeetBadge: 'Sangeet Night',
+        vivahBadge: 'Baraat, Jaimala & Wedding',
+        date18: 'Sunday, 18 April 2027',
+        date19: 'Monday, 19 April 2027',
+        haldiTime: '10:30 AM',
+        mandapTime: '3:00 PM',
+        mehendiTime: '6:00 PM',
+        sangeetTime: '8:30 PM onwards',
+        venueLawns: 'Garden Lawns, Khukuri Niwas, JAP-1',
+        haldiDress: 'Dress Code: Wear Yellow',
+        mandapDress: 'Dress Code: Traditional Wear',
+        mehendiDress: 'Dress Code: Wear Green',
+        sangeetDress: 'Dress Code: Dark Attire',
+        vivahCardTitle: 'Baraat, Jaimala & Shubh Vivah',
+        vivahBaraatLine: '<strong class="text-walnutDeep">Baraat:</strong> 7:00 PM',
+        vivahJaimalaLine: '<strong class="text-walnutDeep">Jaimala:</strong> <span class="text-goldDeep font-bold">8:30 PM</span> <span class="block sm:inline italic text-base text-walnutMuted">at JAP-1 Ground</span>',
+        vivahMainLine: '<strong class="text-walnutDeep">Shubh Vivah:</strong> <span class="text-goldDeep font-bold">starts from 9:00 PM</span> <span class="block italic text-base text-walnutMuted">Wedding Ceremonies at the Mandap in Garden Lawns, Khukuri Niwas, JAP-1</span>',
+        vivahDress: 'Dress Code: Traditional',
+        venueEyebrow: 'Venue & Directions',
+        venueTitle: 'Jharkhand Armed Police - 1 (JAP-1), Doranda',
+        venueCity: 'Doranda, Ranchi, Jharkhand',
+        venueJaimalaNote: '<strong class="text-walnutDeep">Jaimala (19 Apr, 8:30 PM):</strong> JAP-1 Ground',
+        venueMandapNote: '<strong class="text-walnutDeep">Pre-Wedding Festivities &amp; Wedding Ceremonies (from 9:00 PM):</strong> Mandap in Garden Lawns, Khukuri Niwas, JAP-1',
+        openMapsBtn: 'Open in Google Maps',
+        copyAddressBtn: 'Copy Address',
+        rsvpEyebrow: 'RSVP & Warm Blessings',
+        rsvpTitle: 'Kindly Respond',
+        rsvpSubtitle: 'Kindly confirm your presence so we may welcome you with love.',
+        labelName: 'Full Name *',
+        placeholderName: 'Enter your full name',
+        labelPhone: 'Phone Number (Optional)',
+        placeholderPhone: '+91 98765 43210',
+        labelSide: 'Which Side Are You Joining From?',
+        sideBrideSub: "Bride's Side • Shipra",
+        sideGroomSub: "Groom's Side • Karan",
+        labelAttend: 'Will You Attend?',
+        attendYes: 'Joyfully Accepts',
+        attendNo: 'Regretfully Declines',
+        labelEvents: 'Festivities Attending',
+        chkHaldi: 'पीत विहान — Haldi (18 Apr, 10:30 AM)',
+        chkMandap: 'मंडप पूजन — Mandap Pujan (18 Apr, 3:00 PM)',
+        chkMehendi: 'हरित बेला — Mehendi (18 Apr, 6:00 PM)',
+        chkSangeet: 'रात तरंग — Sangeet (18 Apr, 8:30 PM)',
+        chkVivah: 'शुभ विवाह — Baraat, Jaimala & Wedding (19 Apr, 7:00 PM onwards)',
+        labelMessage: 'Blessings / Message for the Couple (Optional)',
+        placeholderMessage: 'Share your warm blessings for Shipra & Karan...',
+        submitRsvpBtn: 'Confirm RSVP',
+        savingRsvpBtn: 'Saving RSVP...',
+        rsvpSavedNote: '✓ Your RSVP has been recorded in our wedding guestbook.',
+        waBtnAbhigyan: 'Send via WhatsApp (Abhigyan)',
+        waBtnPrashant: 'Send via WhatsApp (Prashant)',
+        hostDivider: 'RSVP Host Contacts',
+        hostLabel: 'RSVP Host',
+        host1Name: 'Abhigyan Anand',
+        host2Name: 'Prashant Kumar Singh',
+        callBtn: 'Call',
+        copyNumBtn: 'Copy Number',
+        waRsvpBtn: 'WhatsApp RSVP',
+        footerBlessing: 'With Love & Blessings — Malviya & Singh Families',
+        footerMeta: 'Shipra & Karan Kumar • 19 April 2027 • Ranchi',
+        playMusic: 'Play Music',
+        muteMusic: 'Mute Music'
+      },
+      hi: {
+        pageTitle: 'शिप्रा एवं करण कुमार (#KaShi) — शुभ विवाह निमंत्रण | 19 अप्रैल 2027',
+        doorPeekNames: 'शिप्रा एवं करण कुमार',
+        doorPeekWelcome: 'हार्दिक स्वागत',
+        openDoorBtn: 'विवाह निमंत्रण खोलें',
+        doorSubtitle: 'शिप्रा एवं करण कुमार • शुभ विवाह',
+        navInvitation: 'निमंत्रण',
+        navCountdown: 'शुभ मुहूर्त',
+        navFestivities: 'कार्यक्रम',
+        navVenue: 'विवाह स्थल',
+        navRsvp: 'RSVP',
+        replayDoors: 'द्वार पुनः देखें',
+        heroBlessing: 'बाबा बैद्यनाथ, भगवान श्री गणेश एवं हमारे पूज्य बड़ों के पावन आशीर्वाद से, हमारे परिवारजन हर्षोल्लास के साथ आपको आमंत्रित करते हैं',
+        brideName: 'आयुष्मती शिप्रा',
+        brideRole: 'प्रिय सुपुत्री:',
+        brideParents: 'श्रीमती सीमा मालवीय एवं श्री रवीन्द्र कुमार मालवीय',
+        coupleJoiner: 'संग',
+        groomName: 'चिरंजीवी करण कुमार',
+        groomRole: 'प्रिय सुपुत्र:',
+        groomParents: 'श्रीमती पिंकी सिंह एवं श्री शम्भू सिंह',
+        heroBannerDate: 'सोमवार, 19 अप्रैल 2027',
+        heroBannerJaimala: 'जयमाला <span class="text-goldDeep">रात्रि 8:30 बजे</span> • JAP-1 ग्राउंड',
+        heroBannerVivah: 'शुभ विवाह <span class="text-goldDeep">रात्रि 9:00 बजे से</span> प्रारंभ',
+        heroBannerVenue: 'विवाह संस्कार: मंडप, गार्डन लॉन्स, खुखरी निवास, JAP-1',
+        cdEyebrow: '19 अप्रैल 2027 • #KaShi',
+        cdTitle: 'शुभ मुहूर्त की प्रतीक्षा',
+        cdSubtitle: 'जयमाला: रात्रि 8:30 बजे (JAP-1 ग्राउंड) • शुभ विवाह: रात्रि 9:00 बजे से (मंडप, गार्डन लॉन्स, खुखरी निवास, JAP-1)',
+        cdDaysLabel: 'दिन',
+        cdHoursLabel: 'घंटे',
+        cdMinsLabel: 'मिनट',
+        cdSecsLabel: 'सेकंड',
+        statusVivahBadge: 'पावन मंगल बेला',
+        statusVivahTitle: 'शुभ विवाह प्रारंभ हो चुका है',
+        statusVivahSub: 'शिप्रा एवं करण कुमार के पावन फेरे एवं मांगलिक संस्कार',
+        statusMarriedTitle: 'परिणय सूत्र में बंधे',
+        statusMarriedSub: 'शिप्रा एवं करण कुमार (#KaShi) — सुखद दांपत्य जीवन की अनंत मंगलकामनाएँ',
+        addGoogleCal: 'Google Calendar में जोड़ें',
+        downloadIcs: '.ICS फ़ाइल डाउनलोड करें',
+        festEyebrow: '18 एवं 19 अप्रैल 2027',
+        festTitle: 'मांगलिक कार्यक्रम',
+        haldiBadge: 'हल्दी समारोह',
+        mandapBadge: 'मांगलिक अनुष्ठान',
+        mehendiBadge: 'मेहंदी समारोह',
+        sangeetBadge: 'संगीत संध्या',
+        vivahBadge: 'पावन परिणयोत्सव',
+        date18: 'रविवार, 18 अप्रैल 2027',
+        date19: 'सोमवार, 19 अप्रैल 2027',
+        haldiTime: 'प्रातः 10:30 बजे',
+        mandapTime: 'दोपहर 3:00 बजे',
+        mehendiTime: 'सायं 6:00 बजे',
+        sangeetTime: 'रात्रि 8:30 बजे से',
+        venueLawns: 'गार्डन लॉन्स, खुखरी निवास, JAP-1',
+        haldiDress: 'वेशभूषा: पीला परिधान',
+        mandapDress: 'वेशभूषा: पारंपरिक परिधान',
+        mehendiDress: 'वेशभूषा: हरा परिधान',
+        sangeetDress: 'वेशभूषा: गहरे रंग का परिधान',
+        vivahCardTitle: 'बारात, जयमाला एवं शुभ विवाह',
+        vivahBaraatLine: '<strong class="text-walnutDeep">बारात:</strong> सायं 7:00 बजे',
+        vivahJaimalaLine: '<strong class="text-walnutDeep">जयमाला:</strong> <span class="text-goldDeep font-bold">रात्रि 8:30 बजे</span> <span class="block sm:inline italic text-base text-walnutMuted">JAP-1 ग्राउंड में</span>',
+        vivahMainLine: '<strong class="text-walnutDeep">शुभ विवाह:</strong> <span class="text-goldDeep font-bold">रात्रि 9:00 बजे से</span> <span class="block italic text-base text-walnutMuted">विवाह संस्कार: मंडप, गार्डन लॉन्स, खुखरी निवास, JAP-1</span>',
+        vivahDress: 'वेशभूषा: पारंपरिक परिधान',
+        venueEyebrow: 'विवाह स्थल एवं मार्गदर्शिका',
+        venueTitle: 'झारखंड सशस्त्र पुलिस - 1 (JAP-1), डोरंडा',
+        venueCity: 'डोरंडा, रांची, झारखंड',
+        venueJaimalaNote: '<strong class="text-walnutDeep">जयमाला (19 अप्रैल, रात्रि 8:30 बजे):</strong> JAP-1 ग्राउंड',
+        venueMandapNote: '<strong class="text-walnutDeep">मांगलिक कार्यक्रम एवं विवाह मंडप (रात्रि 9:00 बजे से):</strong> गार्डन लॉन्स, खुखरी निवास, JAP-1',
+        openMapsBtn: 'Google Maps पर मार्ग देखें',
+        copyAddressBtn: 'पता कॉपी करें',
+        rsvpEyebrow: 'स्वागताकांक्षी एवं RSVP',
+        rsvpTitle: 'कृपया अपनी उपस्थिति की पुष्टि करें',
+        rsvpSubtitle: 'आपकी स्नेहमयी उपस्थिति हमारे इस शुभ अवसर की शोभा बढ़ाएगी।',
+        labelName: 'पूरा नाम *',
+        placeholderName: 'अपना पूरा नाम लिखें',
+        labelPhone: 'मोबाइल नंबर (वैकल्पिक)',
+        placeholderPhone: '+91 98765 43210',
+        labelSide: 'आप किस पक्ष से पधार रहे हैं?',
+        sideBrideSub: 'वधू पक्ष • शिप्रा',
+        sideGroomSub: 'वर पक्ष • करण',
+        labelAttend: 'क्या आप पधार रहे हैं?',
+        attendYes: 'हाँ, सपरिवार पधारेंगे',
+        attendNo: 'क्षमा करें, उपस्थित नहीं हो सकेंगे',
+        labelEvents: 'आप किन कार्यक्रमों में सम्मिलित होंगे?',
+        chkHaldi: 'पीत विहान — हल्दी समारोह (18 अप्रैल, प्रातः 10:30 बजे)',
+        chkMandap: 'मंडप पूजन (18 अप्रैल, दोपहर 3:00 बजे)',
+        chkMehendi: 'हरित बेला — मेहंदी समारोह (18 अप्रैल, सायं 6:00 बजे)',
+        chkSangeet: 'रात तरंग — संगीत संध्या (18 अप्रैल, रात्रि 8:30 बजे)',
+        chkVivah: 'बारात, जयमाला एवं शुभ विवाह (19 अप्रैल, सायं 7:00 बजे से)',
+        labelMessage: 'वर-वधू के लिए शुभकामना संदेश (वैकल्पिक)',
+        placeholderMessage: 'शिप्रा एवं करण कुमार के लिए अपने स्नेहपूर्ण आशीर्वाद लिखें...',
+        submitRsvpBtn: 'उपस्थिति की पुष्टि करें',
+        savingRsvpBtn: 'सहेजा जा रहा है...',
+        rsvpSavedNote: '✓ आपकी उपस्थिति हमारे विवाह रिकॉर्ड में दर्ज कर ली गई है।',
+        waBtnAbhigyan: 'WhatsApp पर भेजें (अभिज्ञान)',
+        waBtnPrashant: 'WhatsApp पर भेजें (प्रशांत)',
+        hostDivider: 'दर्शनाभिलाषी / संपर्क सूत्र',
+        hostLabel: 'स्वागताकांक्षी',
+        host1Name: 'अभिज्ञान आनंद',
+        host2Name: 'प्रशांत कुमार सिंह',
+        callBtn: 'कॉल करें',
+        copyNumBtn: 'नंबर कॉपी करें',
+        waRsvpBtn: 'WhatsApp RSVP',
+        footerBlessing: 'स्नेह एवं मंगलकामनाओं सहित — मालवीय एवं सिंह परिवार',
+        footerMeta: 'शिप्रा एवं करण कुमार • 19 अप्रैल 2027 • रांची',
+        playMusic: 'संगीत चलाएँ',
+        muteMusic: 'संगीत बंद करें'
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang === 'hi' ? 'hi' : 'en';
+      const dict = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+
+      // Toggle Hindi-only formal invitation line
+      const hindiLine = document.getElementById('hindiInviteLine');
+      if (hindiLine) hindiLine.classList.toggle('hidden', currentLang !== 'hi');
+
+      // Update form placeholders
+      const nameInput = document.getElementById('guestName');
+      const phoneInput = document.getElementById('guestPhone');
+      const msgInput = document.getElementById('guestMessage');
+      if (nameInput) nameInput.placeholder = dict.placeholderName;
+      if (phoneInput) phoneInput.placeholder = dict.placeholderPhone;
+      if (msgInput) msgInput.placeholder = dict.placeholderMessage;
+
+      // Highlight active language pills everywhere
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-lang-btn') === currentLang;
+        btn.classList.toggle('bg-walnutDeep', isActive);
+        btn.classList.toggle('text-goldBright', isActive);
+        btn.classList.toggle('text-walnutWarm', !isActive);
+      });
+
+      // Sync music label
+      if (typeof updateMusicUI === 'function') updateMusicUI(isMusicPlaying);
+    }
+
+    document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setLanguage(btn.getAttribute('data-lang-btn'));
+      });
+    });
+
+    /* =========================================================
+       2. TOAST NOTIFICATION & CLIPBOARD HELPER
+    ========================================================= */
+    let toastTimer = null;
+    function showToast(message) {
+      const toastEl = document.getElementById('toast');
       if (!toastEl) return;
-      toastEl.textContent = msg;
-      toastEl.classList.remove('opacity-0', 'translate-y-3');
+      toastEl.textContent = message;
+      toastEl.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
       toastEl.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
+      if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
+        toastEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
         toastEl.classList.remove('opacity-100', 'translate-y-0');
-        toastEl.classList.add('opacity-0', 'translate-y-3');
       }, 2800);
     }
 
     function copyTextToClipboard(text, successMsg) {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast(successMsg || 'Copied to clipboard!'))
-          .catch(() => fallbackCopy(text, successMsg));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
       } else {
         fallbackCopy(text, successMsg);
       }
@@ -1308,181 +1854,209 @@
       try {
         const tempInput = document.createElement('textarea');
         tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
         tempInput.style.position = 'fixed';
         tempInput.style.opacity = '0';
         document.body.appendChild(tempInput);
-        tempInput.focus();
         tempInput.select();
         document.execCommand('copy');
         document.body.removeChild(tempInput);
-        showToast(successMsg || 'Copied to clipboard!');
+        showToast(successMsg);
       } catch (err) {
-        showToast(text);
+        showToast(currentLang === 'hi' ? 'कॉपी करने में समस्या आई।' : 'Unable to copy.');
       }
     }
 
     /* =========================================================
-       2. AMBIENT FLOATING GOLDEN & MARIGOLD STARDUST CANVAS
+       3. AMBIENT GOLDEN & MARIGOLD STARDUST CANVAS
     ========================================================= */
     (function initStardust() {
       const canvas = document.getElementById('stardustCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let w = 0;
-      let h = 0;
+      let width = 0;
+      let height = 0;
+      const particles = [];
+      const colors = ['rgba(200,155,60,0.45)', 'rgba(232,155,45,0.38)', 'rgba(246,226,166,0.55)', 'rgba(126,166,115,0.30)'];
 
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
       }
-      resize();
-      window.addEventListener('resize', resize);
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
 
-      const colors = [
-        'rgba(200, 155, 60, 0.42)',
-        'rgba(232, 155, 45, 0.34)',
-        'rgba(126, 166, 115, 0.28)',
-        'rgba(246, 226, 166, 0.5)'
-      ];
+      for (let i = 0; i < 42; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.4 + 0.9,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -(Math.random() * 0.35 + 0.12),
+          color: colors[i % colors.length]
+        });
+      }
 
-      const particles = Array.from({ length: 28 }, () => ({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        r: 1.4 + Math.random() * 2.6,
-        vy: -0.22 - Math.random() * 0.38,
-        vx: (Math.random() - 0.5) * 0.28,
-        color: colors[Math.floor(Math.random() * colors.length)]
-      }));
-
-      function tick() {
-        ctx.clearRect(0, 0, w, h);
+      function animateStardust() {
+        ctx.clearRect(0, 0, width, height);
         for (const p of particles) {
           p.x += p.vx;
           p.y += p.vy;
           if (p.y < -10) {
-            p.y = h + 10;
-            p.x = Math.random() * w;
+            p.y = height + 10;
+            p.x = Math.random() * width;
           }
-          if (p.x < -10) p.x = w + 10;
-          if (p.x > w + 10) p.x = -10;
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = p.color;
           ctx.fill();
         }
-        requestAnimationFrame(tick);
+        requestAnimationFrame(animateStardust);
       }
-      tick();
+      animateStardust();
     })();
 
     /* =========================================================
-       3. HTML5 REPEATING BACKGROUND MUSIC PLAYER
+       4. BACKGROUND MUSIC PLAYER (Music.mp3)
     ========================================================= */
     const bgMusicAudio = document.getElementById('bgMusicAudio');
     const shehnaiBtn = document.getElementById('shehnaiBtn');
     const shehnaiBtnLabel = document.getElementById('shehnaiBtnLabel');
     const eqBars = document.getElementById('eqBars');
-    let isAudioPlaying = false;
+    let isMusicPlaying = false;
 
-    function updateAudioUI(playing) {
-      isAudioPlaying = playing;
-      shehnaiBtnLabel.textContent = playing ? 'Mute Music' : 'Play Music';
-      eqBars.classList.toggle('eq-active', playing);
-    }
-
-    function playMusic() {
-      if (!bgMusicAudio) return;
-      bgMusicAudio.loop = true;
-      bgMusicAudio.muted = false;
-      const playPromise = bgMusicAudio.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => updateAudioUI(true))
-          .catch(() => {
-            updateAudioUI(false);
-            showToast('Place Music.mp3 in the same folder to play music.');
-          });
+    function updateMusicUI(playing) {
+      isMusicPlaying = playing;
+      const dict = i18n[currentLang];
+      if (shehnaiBtnLabel) {
+        shehnaiBtnLabel.textContent = playing ? dict.muteMusic : dict.playMusic;
+      }
+      if (eqBars) {
+        eqBars.classList.toggle('eq-active', playing);
       }
     }
 
-    function muteMusic() {
+    function playWeddingMusic() {
+      if (!bgMusicAudio) return;
+      bgMusicAudio.play().then(() => {
+        updateMusicUI(true);
+      }).catch(() => {
+        updateMusicUI(false);
+      });
+    }
+
+    function pauseWeddingMusic() {
       if (!bgMusicAudio) return;
       bgMusicAudio.pause();
-      bgMusicAudio.muted = true;
-      updateAudioUI(false);
+      updateMusicUI(false);
     }
 
     if (shehnaiBtn) {
       shehnaiBtn.addEventListener('click', () => {
-        if (isAudioPlaying) muteMusic();
-        else playMusic();
+        if (isMusicPlaying) {
+          pauseWeddingMusic();
+          showToast(currentLang === 'hi' ? 'संगीत बंद किया गया' : 'Music muted');
+        } else {
+          playWeddingMusic();
+          showToast(currentLang === 'hi' ? 'मांगलिक संगीत प्रारंभ' : 'Playing wedding music');
+        }
       });
     }
 
     /* =========================================================
-       4. 3D JAIPUR PALACE DOORS REVEAL & REPLAY
+       5. 3D JAIPUR PALACE DOORS & MOBILE MENU
     ========================================================= */
     const doorOverlay = document.getElementById('doorOverlay');
     const doorStage = document.getElementById('doorStage');
+    const openDoorsBtn = document.getElementById('openDoorsBtn');
+    let doorsOpened = false;
 
     function openPalaceDoors() {
-      if (doorStage.classList.contains('doors-open')) return;
-      doorStage.classList.add('doors-open');
-      playMusic();
+      if (doorsOpened) return;
+      doorsOpened = true;
+      if (doorStage) doorStage.classList.add('doors-open');
+      playWeddingMusic();
       setTimeout(() => {
-        doorOverlay.classList.add('is-hidden');
-      }, 1100);
+        if (doorOverlay) doorOverlay.classList.add('is-hidden');
+      }, 1150);
     }
 
     function replayPalaceDoors() {
+      doorsOpened = false;
+      if (doorOverlay) doorOverlay.classList.remove('is-hidden');
+      if (doorStage) doorStage.classList.remove('doors-open');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      doorOverlay.classList.remove('is-hidden');
-      doorStage.classList.remove('doors-open');
     }
 
-    if (doorStage) {
-      doorStage.addEventListener('click', openPalaceDoors);
+    if (doorStage) doorStage.addEventListener('click', openPalaceDoors);
+    if (openDoorsBtn) {
+      openDoorsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPalaceDoors();
+      });
     }
+
     ['replayDoorsNavBtn', 'replayDoorsMobileBtn', 'replayDoorsFooterBtn'].forEach((id) => {
       const btn = document.getElementById(id);
       if (btn) btn.addEventListener('click', replayPalaceDoors);
     });
 
-    /* =========================================================
-       5. MOBILE NAVIGATION MENU
-    ========================================================= */
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-      mobileMenu.querySelectorAll('a, button').forEach((el) => {
-        el.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a, button').forEach((item) => {
+        item.addEventListener('click', () => mobileMenu.classList.add('hidden'));
       });
     }
 
     /* =========================================================
-       6. LIVE COUNTDOWN TO 19 APRIL 2027, 9:00 PM IST
+       6. LIVE COUNTDOWN & 3-STAGE WEDDING STATUS LOGIC (IST)
     ========================================================= */
-    const targetTime = new Date('2027-04-19T21:00:00+05:30').getTime();
+    const vivahStartTime = new Date('2027-04-19T21:00:00+05:30').getTime();
+    const happilyMarriedTime = new Date('2027-04-20T03:00:00+05:30').getTime();
+
+    const countdownGridEl = document.getElementById('countdownGrid');
+    const statusVivahBegunEl = document.getElementById('statusVivahBegun');
+    const statusHappilyMarriedEl = document.getElementById('statusHappilyMarried');
 
     function updateCountdown() {
       const now = Date.now();
-      const diff = Math.max(0, targetTime - now);
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
 
-      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
-      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
-      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
-      document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+      if (now < vivahStartTime) {
+        if (countdownGridEl) countdownGridEl.classList.remove('hidden');
+        if (statusVivahBegunEl) statusVivahBegunEl.classList.add('hidden');
+        if (statusHappilyMarriedEl) statusHappilyMarriedEl.classList.add('hidden');
+
+        const diff = vivahStartTime - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+      } else if (now < happilyMarriedTime) {
+        if (countdownGridEl) countdownGridEl.classList.add('hidden');
+        if (statusVivahBegunEl) statusVivahBegunEl.classList.remove('hidden');
+        if (statusHappilyMarriedEl) statusHappilyMarriedEl.classList.add('hidden');
+      } else {
+        if (countdownGridEl) countdownGridEl.classList.add('hidden');
+        if (statusVivahBegunEl) statusVivahBegunEl.classList.add('hidden');
+        if (statusHappilyMarriedEl) statusHappilyMarriedEl.classList.remove('hidden');
+      }
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
     /* =========================================================
-       7. GOOGLE CALENDAR & .ICS DOWNLOAD (9:00 PM IST = 15:30 UTC)
+       7. GOOGLE CALENDAR & .ICS DOWNLOAD
     ========================================================= */
     const calTitle = encodeURIComponent('Shipra & Karan Kumar (#KaShi) — Shubh Vivah');
     const calDates = '20270419T150000Z/20270419T203000Z';
@@ -1504,7 +2078,7 @@
           'PRODID:-//KaShi Wedding//Invitation//EN',
           'BEGIN:VEVENT',
           'UID:kashi-wedding-20270419@invitation',
-          'DTSTAMP:20261219T153100Z',
+          'DTSTAMP:20261221T000000Z',
           'DTSTART:20270419T150000Z',
           'DTEND:20270419T203000Z',
           'SUMMARY:Shipra & Karan Kumar (#KaShi) - Jaimala & Shubh Vivah',
@@ -1521,28 +2095,42 @@
         link.download = 'Shipra_Karan_KaShi_Wedding.ics';
         link.click();
         URL.revokeObjectURL(url);
-        showToast('Wedding reminder (.ics) downloaded!');
+        showToast(currentLang === 'hi' ? 'कैलेंडर रिमाइंडर (.ics) डाउनलोड हो गया!' : 'Wedding reminder (.ics) downloaded!');
       });
     }
 
     /* =========================================================
-       8. COPY ADDRESS, COPY HOST NUMBERS & RSVP CONFIRMATION
+       8. TACTILE SIDE SELECTOR, COPY BUTTONS & LIVE GOOGLE SHEETS RSVP
     ========================================================= */
+    const sideCardLadkiwale = document.getElementById('sideCardLadkiwale');
+    const sideCardLadkewale = document.getElementById('sideCardLadkewale');
+    document.querySelectorAll('input[name="guestSide"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        const isLadkiwale = radio.value === 'लड़कीवाले';
+        if (sideCardLadkiwale) sideCardLadkiwale.classList.toggle('is-selected', isLadkiwale);
+        if (sideCardLadkewale) sideCardLadkewale.classList.toggle('is-selected', !isLadkiwale);
+      });
+    });
+
     const copyAddressBtn = document.getElementById('copyAddressBtn');
     if (copyAddressBtn) {
       copyAddressBtn.addEventListener('click', () => {
-        copyTextToClipboard('Jharkhand Armed Police - 1, Doranda, Ranchi, Jharkhand', 'Venue address copied!');
+        copyTextToClipboard(
+          'Jharkhand Armed Police - 1, Doranda, Ranchi, Jharkhand',
+          currentLang === 'hi' ? 'विवाह स्थल का पता कॉपी हो गया!' : 'Venue address copied!'
+        );
       });
     }
 
     document.querySelectorAll('.copy-num-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const num = btn.getAttribute('data-copy');
-        copyTextToClipboard(num, `Copied ${num}`);
+        copyTextToClipboard(num, currentLang === 'hi' ? `${num} कॉपी किया गया` : `Copied ${num}`);
       });
     });
 
     const rsvpForm = document.getElementById('rsvpForm');
+    const rsvpSubmitBtn = document.getElementById('rsvpSubmitBtn');
     const rsvpConfirmPanel = document.getElementById('rsvpConfirmPanel');
     const rsvpConfirmTitle = document.getElementById('rsvpConfirmTitle');
     const rsvpConfirmSummary = document.getElementById('rsvpConfirmSummary');
@@ -1550,27 +2138,66 @@
     const waForwardPrashant = document.getElementById('waForwardPrashant');
 
     if (rsvpForm) {
-      rsvpForm.addEventListener('submit', (e) => {
+      rsvpForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('guestName').value.trim();
         if (!name) return;
-        const attendance = rsvpForm.querySelector('input[name="attendance"]:checked').value;
+
+        const phone = (document.getElementById('guestPhone')?.value || '').trim();
+        const side = rsvpForm.querySelector('input[name="guestSide"]:checked')?.value || 'लड़कीवाले';
+        const attending = rsvpForm.querySelector('input[name="attendance"]:checked')?.value || 'Joyfully Accepts';
         const selectedEvents = Array.from(rsvpForm.querySelectorAll('input[name="events"]:checked')).map((cb) => cb.value);
         const message = document.getElementById('guestMessage').value.trim();
 
-        const summary = `${name} — ${attendance}${selectedEvents.length ? ' for ' + selectedEvents.join(', ') : ''}.`;
-        rsvpConfirmTitle.textContent = `Thank You, ${name}!`;
+        const dict = i18n[currentLang];
+        const submitLabel = rsvpSubmitBtn?.querySelector('span');
+        if (rsvpSubmitBtn) rsvpSubmitBtn.disabled = true;
+        if (submitLabel) submitLabel.textContent = dict.savingRsvpBtn;
+
+        const payload = {
+          name,
+          phone,
+          side,
+          attending,
+          events: selectedEvents.join(', '),
+          message,
+          language: currentLang
+        };
+
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          console.error('RSVP sheet sync error:', err);
+        } finally {
+          if (rsvpSubmitBtn) rsvpSubmitBtn.disabled = false;
+          if (submitLabel) submitLabel.textContent = dict.submitRsvpBtn;
+        }
+
+        const attendDisplay = currentLang === 'hi'
+          ? (attending === 'Joyfully Accepts' ? 'हाँ, सपरिवार पधारेंगे' : 'क्षमा करें, उपस्थित नहीं हो सकेंगे')
+          : attending;
+
+        const summary = currentLang === 'hi'
+          ? `${name} (${side}) — ${attendDisplay}${selectedEvents.length ? ' • ' + selectedEvents.join(', ') : ''}`
+          : `${name} (${side}) — ${attendDisplay}${selectedEvents.length ? ' for ' + selectedEvents.join(', ') : ''}.`;
+
+        rsvpConfirmTitle.textContent = currentLang === 'hi' ? `धन्यवाद, ${name} जी!` : `Thank You, ${name}!`;
         rsvpConfirmSummary.textContent = summary;
 
         const waText = encodeURIComponent(
-          `Namaste! RSVP for Shipra & Karan Kumar's Wedding (#KaShi):\nName: ${name}\nStatus: ${attendance}\nFestivities: ${selectedEvents.join(', ') || 'None selected'}${message ? '\nBlessings: ' + message : ''}`
+          `Namaste! RSVP for Shipra & Karan Kumar's Wedding (#KaShi):\nName: ${name}${phone ? '\nPhone: ' + phone : ''}\nSide: ${side}\nStatus: ${attending}\nFestivities: ${selectedEvents.join(', ') || 'None selected'}${message ? '\nBlessings: ' + message : ''}`
         );
         waForwardAbhigyan.href = `https://wa.me/917739928140?text=${waText}`;
         waForwardPrashant.href = `https://wa.me/916200664537?text=${waText}`;
 
         rsvpConfirmPanel.classList.remove('hidden');
         rsvpConfirmPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        showToast(`RSVP confirmed for ${name}!`);
+        showToast(currentLang === 'hi' ? `${name} जी, आपकी उपस्थिति दर्ज हो गई!` : `RSVP recorded for ${name}!`);
       });
     }
 
@@ -1586,6 +2213,9 @@
       { threshold: 0.12 }
     );
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Initialize default language cleanly
+    setLanguage('en');
   </script>
 </body>
 </html>
