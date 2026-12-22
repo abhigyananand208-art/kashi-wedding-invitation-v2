@@ -1398,7 +1398,7 @@
             </div>
 
             <!-- 4. Festivities Attending Checkboxes (Canonical Values Match Google Sheet Dashboard) -->
-            <div>
+            <div id="eventsSection">
               <span data-i18n="labelEvents" class="block font-sans text-[11px] font-semibold tracking-[0.16em] uppercase text-walnutDeep mb-2">
                 Festivities Attending
               </span>
@@ -1446,7 +1446,7 @@
             <p class="hindi-display-fixed text-goldDeep text-xl">॥ धन्यवाद ॥</p>
             <h3 id="rsvpConfirmTitle" class="font-display text-3xl text-walnutDeep">Thank You!</h3>
             <p id="rsvpConfirmSummary" class="font-editorial text-lg font-semibold text-walnutBody"></p>
-            <p data-i18n="rsvpSavedNote" class="font-sans text-xs font-semibold text-pistaDeep">
+            <p id="rsvpSavedNote" data-i18n="rsvpSavedNote" class="font-sans text-xs font-semibold text-pistaDeep">
               ✓ Your RSVP has been recorded in our wedding guestbook.
             </p>
             <div class="pt-2 flex flex-wrap justify-center gap-3">
@@ -1656,6 +1656,8 @@
         submitRsvpBtn: 'Confirm RSVP',
         savingRsvpBtn: 'Saving RSVP...',
         rsvpSavedNote: '✓ Your RSVP has been recorded in our wedding guestbook.',
+        rsvpFailedNote: '⚠ Could not save your RSVP online due to a connection issue. Please tap a WhatsApp button below to send your response directly.',
+        rsvpFailedToast: 'Could not save online — please send via WhatsApp below.',
         waBtnAbhigyan: 'Send via WhatsApp (Abhigyan)',
         waBtnPrashant: 'Send via WhatsApp (Prashant)',
         hostDivider: 'RSVP Host Contacts',
@@ -1762,6 +1764,8 @@
         submitRsvpBtn: 'उपस्थिति की पुष्टि करें',
         savingRsvpBtn: 'सहेजा जा रहा है...',
         rsvpSavedNote: '✓ आपकी उपस्थिति हमारे विवाह रिकॉर्ड में दर्ज कर ली गई है।',
+        rsvpFailedNote: '⚠ इंटरनेट समस्या के कारण आपकी उपस्थिति ऑनलाइन सहेजी नहीं जा सकी। कृपया नीचे दिए गए WhatsApp बटन से अपना संदेश सीधे भेजें।',
+        rsvpFailedToast: 'ऑनलाइन सहेजा नहीं जा सका — कृपया WhatsApp से भेजें।',
         waBtnAbhigyan: 'WhatsApp पर भेजें (अभिज्ञान)',
         waBtnPrashant: 'WhatsApp पर भेजें (प्रशांत)',
         hostDivider: 'दर्शनाभिलाषी / संपर्क सूत्र',
@@ -2134,10 +2138,22 @@
     const rsvpConfirmPanel = document.getElementById('rsvpConfirmPanel');
     const rsvpConfirmTitle = document.getElementById('rsvpConfirmTitle');
     const rsvpConfirmSummary = document.getElementById('rsvpConfirmSummary');
+    const rsvpSavedNote = document.getElementById('rsvpSavedNote');
+    const eventsSection = document.getElementById('eventsSection');
     const waForwardAbhigyan = document.getElementById('waForwardAbhigyan');
     const waForwardPrashant = document.getElementById('waForwardPrashant');
 
+    const escapeForSheet = (val) => (val && /^[=+\-@]/.test(val) ? `'${val}` : val);
+
     if (rsvpForm) {
+      rsvpForm.querySelectorAll('input[name="attendance"]').forEach((radio) => {
+        radio.addEventListener('change', () => {
+          if (eventsSection) {
+            eventsSection.classList.toggle('hidden', radio.value !== 'Joyfully Accepts');
+          }
+        });
+      });
+
       rsvpForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('guestName').value.trim();
@@ -2146,7 +2162,9 @@
         const phone = (document.getElementById('guestPhone')?.value || '').trim();
         const side = rsvpForm.querySelector('input[name="guestSide"]:checked')?.value || 'लड़कीवाले';
         const attending = rsvpForm.querySelector('input[name="attendance"]:checked')?.value || 'Joyfully Accepts';
-        const selectedEvents = Array.from(rsvpForm.querySelectorAll('input[name="events"]:checked')).map((cb) => cb.value);
+        const selectedEvents = attending === 'Joyfully Accepts'
+          ? Array.from(rsvpForm.querySelectorAll('input[name="events"]:checked')).map((cb) => cb.value)
+          : [];
         const message = document.getElementById('guestMessage').value.trim();
 
         const dict = i18n[currentLang];
@@ -2155,15 +2173,16 @@
         if (submitLabel) submitLabel.textContent = dict.savingRsvpBtn;
 
         const payload = {
-          name,
-          phone,
+          name: escapeForSheet(name),
+          phone: escapeForSheet(phone),
           side,
           attending,
           events: selectedEvents.join(', '),
-          message,
+          message: escapeForSheet(message),
           language: currentLang
         };
 
+        let syncFailed = false;
         try {
           await fetch(GOOGLE_SCRIPT_URL, {
             method: 'POST',
@@ -2172,10 +2191,19 @@
             body: JSON.stringify(payload)
           });
         } catch (err) {
+          syncFailed = true;
           console.error('RSVP sheet sync error:', err);
         } finally {
           if (rsvpSubmitBtn) rsvpSubmitBtn.disabled = false;
           if (submitLabel) submitLabel.textContent = dict.submitRsvpBtn;
+        }
+
+        if (rsvpSavedNote) {
+          const noteKey = syncFailed ? 'rsvpFailedNote' : 'rsvpSavedNote';
+          rsvpSavedNote.setAttribute('data-i18n', noteKey);
+          rsvpSavedNote.textContent = dict[noteKey];
+          rsvpSavedNote.classList.toggle('text-pistaDeep', !syncFailed);
+          rsvpSavedNote.classList.toggle('text-red-700', syncFailed);
         }
 
         const attendDisplay = currentLang === 'hi'
@@ -2189,15 +2217,22 @@
         rsvpConfirmTitle.textContent = currentLang === 'hi' ? `धन्यवाद, ${name} जी!` : `Thank You, ${name}!`;
         rsvpConfirmSummary.textContent = summary;
 
+        const waEventsText = attending === 'Joyfully Accepts'
+          ? (selectedEvents.join(', ') || 'None selected')
+          : 'None (Declined)';
         const waText = encodeURIComponent(
-          `Namaste! RSVP for Shipra & Karan Kumar's Wedding (#KaShi):\nName: ${name}${phone ? '\nPhone: ' + phone : ''}\nSide: ${side}\nStatus: ${attending}\nFestivities: ${selectedEvents.join(', ') || 'None selected'}${message ? '\nBlessings: ' + message : ''}`
+          `Namaste! RSVP for Shipra & Karan Kumar's Wedding (#KaShi):\nName: ${name}${phone ? '\nPhone: ' + phone : ''}\nSide: ${side}\nStatus: ${attending}\nFestivities: ${waEventsText}${message ? '\nBlessings: ' + message : ''}`
         );
         waForwardAbhigyan.href = `https://wa.me/917739928140?text=${waText}`;
         waForwardPrashant.href = `https://wa.me/916200664537?text=${waText}`;
 
         rsvpConfirmPanel.classList.remove('hidden');
         rsvpConfirmPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        showToast(currentLang === 'hi' ? `${name} जी, आपकी उपस्थिति दर्ज हो गई!` : `RSVP recorded for ${name}!`);
+        if (syncFailed) {
+          showToast(dict.rsvpFailedToast);
+        } else {
+          showToast(currentLang === 'hi' ? `${name} जी, आपकी उपस्थिति दर्ज हो गई!` : `RSVP recorded for ${name}!`);
+        }
       });
     }
 
