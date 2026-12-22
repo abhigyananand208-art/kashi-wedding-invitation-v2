@@ -120,15 +120,75 @@
       padding-top: 0.14em;
       padding-bottom: 0.08em;
     }
-    /* Gentle size boost & extra breathing room for small labels, pills, and buttons in Hindi */
+    /* Gentle size boost & extra breathing room for general Hindi body text, labels, pills, and buttons */
     html[lang="hi"] .text-\[9px\],
-    html[lang="hi"] .text-\[10px\] {
-      font-size: 12.5px;
+    html[lang="hi"] .text-\[10px\],
+    html[lang="hi"] .md\:text-\[10px\] {
+      font-size: 13px !important;
+      line-height: 1.55;
+    }
+    html[lang="hi"] .text-\[11px\],
+    html[lang="hi"] .sm\:text-\[11px\],
+    html[lang="hi"] .lg\:text-\[11px\] {
+      font-size: 14px !important;
+      line-height: 1.55;
+    }
+    html[lang="hi"] .text-xs {
+      font-size: 13.5px !important;
       line-height: 1.6;
     }
-    html[lang="hi"] .text-\[11px\] {
-      font-size: 13.5px;
+    html[lang="hi"] .text-sm {
+      font-size: 15.5px !important;
+      line-height: 1.65;
+    }
+    html[lang="hi"] .text-base {
+      font-size: 17.5px !important;
+      line-height: 1.7;
+    }
+    html[lang="hi"] .text-lg {
+      font-size: 19.5px !important;
+      line-height: 1.7;
+    }
+    html[lang="hi"] .text-xl {
+      font-size: 21.5px !important;
       line-height: 1.6;
+    }
+    @media (min-width: 768px) {
+      html[lang="hi"] .text-\[9px\],
+      html[lang="hi"] .text-\[10px\],
+      html[lang="hi"] .md\:text-\[10px\] {
+        font-size: 13.5px !important;
+      }
+      html[lang="hi"] .text-\[11px\],
+      html[lang="hi"] .sm\:text-\[11px\],
+      html[lang="hi"] .lg\:text-\[11px\] {
+        font-size: 14.5px !important;
+      }
+      html[lang="hi"] .text-xs {
+        font-size: 14.5px !important;
+      }
+      html[lang="hi"] .text-sm {
+        font-size: 16.5px !important;
+      }
+      html[lang="hi"] .text-base,
+      html[lang="hi"] .sm\:text-base {
+        font-size: 18.5px !important;
+      }
+      html[lang="hi"] .text-lg,
+      html[lang="hi"] .sm\:text-lg {
+        font-size: 21px !important;
+      }
+      html[lang="hi"] .text-xl,
+      html[lang="hi"] .sm\:text-xl {
+        font-size: 23px !important;
+      }
+      html[lang="hi"] nav a {
+        font-size: 14px !important;
+        white-space: nowrap;
+      }
+    }
+    html[lang="hi"] .lang-btn {
+      font-size: 12px !important;
     }
     html[lang="hi"] p {
       padding-top: 0.12rem;
@@ -188,29 +248,6 @@
       letter-spacing: 0 !important;
       word-spacing: 0.05em;
       line-height: 1.55;
-    }
-    html[lang="hi"] .font-engraved {
-      font-family: "Gotu", "Tiro Devanagari Hindi", Georgia, serif;
-    }
-    /* Gentle size boost for very small labels in Hindi so Devanagari matras render crisply */
-    html[lang="hi"] .text-\[9px\],
-    html[lang="hi"] .text-\[10px\] {
-      font-size: 12px;
-      line-height: 1.45;
-    }
-    html[lang="hi"] .text-\[11px\] {
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    /* Always-Hindi Typography Helpers */
-    .hindi-display-fixed {
-      font-family: "Rozha One", "Gotu", Georgia, serif !important;
-      letter-spacing: 0 !important;
-    }
-    .hindi-fixed-font {
-      font-family: "Gotu", "Tiro Devanagari Hindi", Georgia, serif !important;
-      letter-spacing: 0 !important;
     }
 
     /* Seamless Multiply Blend for the Custom #KaShi Logo on Creamish-Beige Parchment */
