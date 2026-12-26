@@ -200,16 +200,8 @@
       justify-content: center;
       line-height: 1.25;
     }
-    #invitation .cream-card > .relative {
-      min-height: 41rem;
-    }
-    @media (min-width: 640px) {
-      #invitation .cream-card > .relative {
-        min-height: 45rem;
-      }
-    }
     #invitation [data-i18n="heroBlessing"] {
-      min-height: 4.5rem;
+      min-height: 3.75rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -217,7 +209,7 @@
     #invitation h1[data-i18n="brideName"],
     #invitation h1[data-i18n="groomName"] {
       line-height: 1.2 !important;
-      min-height: 3.75rem;
+      min-height: 3.5rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -225,13 +217,14 @@
     @media (min-width: 640px) {
       #invitation h1[data-i18n="brideName"],
       #invitation h1[data-i18n="groomName"] {
-        min-height: 4.65rem;
+        min-height: 4.5rem;
       }
     }
     #hindiInviteLine {
       transition: opacity 0.2s ease, max-height 0.25s ease, margin-top 0.25s ease;
     }
-    #countdown .walnut-gold-tile {
+    /* Strictly target the 4 countdown tiles — never status banners that use .hidden */
+    #countdownGrid .walnut-gold-tile {
       min-height: 5.5rem;
       display: flex;
       flex-direction: column;
@@ -239,7 +232,7 @@
       justify-content: center;
     }
     @media (min-width: 640px) {
-      #countdown .walnut-gold-tile {
+      #countdownGrid .walnut-gold-tile {
         min-height: 6.5rem;
       }
     }
