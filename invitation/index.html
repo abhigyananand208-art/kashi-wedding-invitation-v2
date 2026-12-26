@@ -11,7 +11,7 @@
   <!-- Google Fonts: Exact Original English Heritage Typography + Hindi Devanagari Support -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Gotu&family=Montserrat:wght@400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Gotu&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -102,158 +102,203 @@
       font-feature-settings: "kern" 1, "liga" 1;
     }
     html[lang="hi"] body {
-      word-spacing: 0.08em;
-      line-height: 1.72;
+      word-spacing: 0.02em;
     }
+    /* Cohesive Latin + Devanagari pairings: sans pairs with sans, serif pairs with serif */
     html[lang="hi"] .font-editorial {
       font-family: "Cormorant Garamond", "Tiro Devanagari Hindi", "Gotu", Georgia, serif;
-      line-height: 1.75;
     }
     html[lang="hi"] .font-sans {
-      font-family: "Montserrat", "Tiro Devanagari Hindi", "Gotu", sans-serif;
-      line-height: 1.75;
+      font-family: "Montserrat", "Noto Sans Devanagari", sans-serif;
     }
     html[lang="hi"] .font-engraved {
       font-family: "Cinzel", "Gotu", "Tiro Devanagari Hindi", Georgia, serif;
-      line-height: 1.62;
     }
     html[lang="hi"] .font-indic {
       font-family: "Gotu", "Tiro Devanagari Hindi", Georgia, serif;
-      line-height: 1.62;
     }
     html[lang="hi"] .font-display {
-      line-height: 1.38 !important;
-      padding-top: 0.14em;
-      padding-bottom: 0.08em;
+      line-height: 1.25 !important;
     }
-    /* Gentle size boost & extra breathing room for general Hindi body text, labels, pills, and buttons */
+
+    /* Optically matched Hindi sizing (crisp Devanagari without ballooning containers) */
     html[lang="hi"] .text-\[9px\],
     html[lang="hi"] .text-\[10px\],
     html[lang="hi"] .md\:text-\[10px\] {
-      font-size: 13px !important;
-      line-height: 1.55;
+      font-size: 11px !important;
     }
     html[lang="hi"] .text-\[11px\],
     html[lang="hi"] .sm\:text-\[11px\],
     html[lang="hi"] .lg\:text-\[11px\] {
-      font-size: 14px !important;
-      line-height: 1.55;
+      font-size: 12px !important;
     }
     html[lang="hi"] .text-xs {
-      font-size: 13.5px !important;
-      line-height: 1.6;
+      font-size: 12.5px !important;
     }
     html[lang="hi"] .text-sm {
-      font-size: 15.5px !important;
-      line-height: 1.65;
+      font-size: 14.5px !important;
     }
     html[lang="hi"] .text-base {
-      font-size: 17.5px !important;
-      line-height: 1.7;
+      font-size: 16.5px !important;
     }
     html[lang="hi"] .text-lg {
-      font-size: 19.5px !important;
-      line-height: 1.7;
+      font-size: 18.5px !important;
     }
     html[lang="hi"] .text-xl {
-      font-size: 21.5px !important;
-      line-height: 1.6;
+      font-size: 20.5px !important;
     }
     @media (min-width: 768px) {
       html[lang="hi"] .text-\[9px\],
       html[lang="hi"] .text-\[10px\],
       html[lang="hi"] .md\:text-\[10px\] {
-        font-size: 13.5px !important;
+        font-size: 11.5px !important;
       }
       html[lang="hi"] .text-\[11px\],
       html[lang="hi"] .sm\:text-\[11px\],
       html[lang="hi"] .lg\:text-\[11px\] {
-        font-size: 14.5px !important;
+        font-size: 12.5px !important;
       }
       html[lang="hi"] .text-xs {
-        font-size: 14.5px !important;
+        font-size: 13px !important;
       }
       html[lang="hi"] .text-sm {
-        font-size: 16.5px !important;
+        font-size: 15px !important;
       }
       html[lang="hi"] .text-base,
       html[lang="hi"] .sm\:text-base {
-        font-size: 18.5px !important;
+        font-size: 17px !important;
       }
       html[lang="hi"] .text-lg,
       html[lang="hi"] .sm\:text-lg {
-        font-size: 21px !important;
+        font-size: 19px !important;
       }
       html[lang="hi"] .text-xl,
       html[lang="hi"] .sm\:text-xl {
-        font-size: 23px !important;
+        font-size: 21px !important;
       }
       html[lang="hi"] nav a {
-        font-size: 14px !important;
+        font-size: 12.5px !important;
         white-space: nowrap;
       }
     }
     html[lang="hi"] .lang-btn {
-      font-size: 12px !important;
+      font-size: 11px !important;
+      line-height: 1.25 !important;
     }
-    html[lang="hi"] p {
-      padding-top: 0.12rem;
-      padding-bottom: 0.12rem;
+
+    /* Unified geometry in BOTH English & Hindi so switching languages causes zero layout shift */
+    header nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 2rem;
+      line-height: 1.25 !important;
     }
-    html[lang="hi"] article.jharokha-card > div.jharokha-card {
-      padding-left: 1.75rem;
-      padding-right: 1.75rem;
-      padding-top: 2.75rem;
-      padding-bottom: 2rem;
-      row-gap: 0.25rem;
+    #replayDoorsNavBtn {
+      min-height: 2.125rem;
+      min-width: 8.75rem;
+      justify-content: center;
+      line-height: 1.25;
     }
-    html[lang="hi"] article.jharokha-card .w-16.h-16,
-    html[lang="hi"] article.jharokha-card .w-16.h-16 svg,
-    html[lang="hi"] article.jharokha-card .w-3\.5.h-3\.5 {
+    #invitation .cream-card > .relative {
+      min-height: 41rem;
+    }
+    @media (min-width: 640px) {
+      #invitation .cream-card > .relative {
+        min-height: 45rem;
+      }
+    }
+    #invitation [data-i18n="heroBlessing"] {
+      min-height: 4.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #invitation h1[data-i18n="brideName"],
+    #invitation h1[data-i18n="groomName"] {
+      line-height: 1.2 !important;
+      min-height: 3.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      #invitation h1[data-i18n="brideName"],
+      #invitation h1[data-i18n="groomName"] {
+        min-height: 4.65rem;
+      }
+    }
+    #hindiInviteLine {
+      transition: opacity 0.2s ease, max-height 0.25s ease, margin-top 0.25s ease;
+    }
+    #countdown .walnut-gold-tile {
+      min-height: 5.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 640px) {
+      #countdown .walnut-gold-tile {
+        min-height: 6.5rem;
+      }
+    }
+    article.jharokha-card > div.jharokha-card {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+      padding-top: 2.5rem;
+      padding-bottom: 1.75rem;
+    }
+    @media (min-width: 640px) {
+      article.jharokha-card > div.jharokha-card {
+        min-height: 24.5rem;
+      }
+      article.jharokha-card.sm\:col-span-2 > div.jharokha-card {
+        min-height: 23rem;
+      }
+    }
+    article.jharokha-card .w-16.h-16,
+    article.jharokha-card .w-16.h-16 svg,
+    article.jharokha-card .w-3\.5.h-3\.5 {
       flex-shrink: 0;
     }
-    html[lang="hi"] button:not(.lang-btn):not(#mobileMenuBtn),
-    html[lang="hi"] a.rounded-full,
-    html[lang="hi"] span.rounded-full:not(.w-3\.5):not(.w-5):not(.w-10):not(.w-\[2\.5px\]):not(.side-check) {
-      padding-top: 0.45rem;
-      padding-bottom: 0.45rem;
-      line-height: 1.5;
+    #rsvpForm .rounded-xl {
+      min-height: 2.9rem;
     }
-    html[lang="hi"] nav a {
-      padding-left: 0.25rem;
-      padding-right: 0.25rem;
+    #rsvpForm .side-card {
+      min-height: 8.5rem;
     }
-    html[lang="hi"] #mobileMenu a,
-    html[lang="hi"] #mobileMenu button {
-      padding-left: 0;
+    #rsvpForm #rsvpSubmitBtn {
+      min-height: 2.85rem;
+      min-width: 12.5rem;
     }
-    html[lang="hi"] #rsvpForm label,
-    html[lang="hi"] #rsvpForm input,
-    html[lang="hi"] #rsvpForm textarea {
-      line-height: 1.65;
+    #rsvp .rounded-2xl.border.border-pistaLight {
+      min-height: 7.5rem;
     }
-    html[lang="hi"] #rsvpForm .rounded-xl {
-      padding-top: 0.75rem;
-      padding-bottom: 0.75rem;
+    /* Smooth subtle cross-fade on EN <-> हिं toggle */
+    header, main, footer {
+      transition: opacity 0.16s ease;
     }
-    html[lang="hi"] #invitation .cream-card > div {
-      margin-top: 1.75rem;
+    html.lang-switching header,
+    html.lang-switching main,
+    html.lang-switching footer {
+      opacity: 0.72;
     }
 
     /* Always-Hindi Typography Helpers */
     .hindi-display-fixed {
       font-family: "Rozha One", "Gotu", Georgia, serif !important;
       letter-spacing: 0 !important;
-      word-spacing: 0.06em;
-      line-height: 1.35 !important;
-      padding-top: 0.12em;
-      padding-bottom: 0.06em;
+      word-spacing: 0.04em;
+      line-height: 1.28 !important;
+      padding-top: 0.08em;
+      padding-bottom: 0.04em;
     }
     .hindi-fixed-font {
-      font-family: "Gotu", "Tiro Devanagari Hindi", Georgia, serif !important;
+      font-family: "Noto Sans Devanagari", "Gotu", sans-serif !important;
       letter-spacing: 0 !important;
-      word-spacing: 0.05em;
-      line-height: 1.55;
+      word-spacing: 0.02em;
+      line-height: 1.4;
     }
 
     /* Seamless Multiply Blend for the Custom #KaShi Logo on Creamish-Beige Parchment */
@@ -1865,10 +1910,20 @@
       if (typeof updateMusicUI === 'function') updateMusicUI(isMusicPlaying);
     }
 
+    let langSwitchTimer = null;
     document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        setLanguage(btn.getAttribute('data-lang-btn'));
+        const targetLang = btn.getAttribute('data-lang-btn');
+        if (targetLang === currentLang) return;
+        document.documentElement.classList.add('lang-switching');
+        if (langSwitchTimer) clearTimeout(langSwitchTimer);
+        langSwitchTimer = setTimeout(() => {
+          setLanguage(targetLang);
+          requestAnimationFrame(() => {
+            document.documentElement.classList.remove('lang-switching');
+          });
+        }, 110);
       });
     });
 
